@@ -2,6 +2,8 @@
 
 Simulasi sistem pemesanan tiket event berbasis Laravel 12 (MVC, Breeze auth, role admin/user, CRUD event & tiket, checkout tiket tanpa pembayaran).
 
+Dokumentasi lengkap per modul (sesuai halaman Notion WBK 2026 – Ticketing App): [DOKUMENTASI.md](DOKUMENTASI.md)
+
 ## Kebutuhan
 
 - PHP >= 8.2 (ext: pdo_mysql, mbstring, fileinfo, gd, intl, zip)
