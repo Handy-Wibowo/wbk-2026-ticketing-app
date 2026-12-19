@@ -17,6 +17,7 @@ class Order extends Model
     protected $fillable = [
         'user_id',
         'event_id',
+        'tipe_pembayaran_id',
         'order_date',
         'total_harga',
     ];
@@ -40,5 +41,10 @@ class Order extends Model
     public function detailOrders()
     {
         return $this->hasMany(DetailOrder::class);
+    }
+
+    public function tipePembayaran()
+    {
+        return $this->belongsTo(TipePembayaran::class);
     }
 }

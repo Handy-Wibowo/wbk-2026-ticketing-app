@@ -19,7 +19,7 @@ class DashboardController extends Controller
         $totalCategories = \App\Models\Kategori::count();
         $totalOrders = Order::count();
         $totalTickets = (int) Tiket::sum('stok');
-        $recentOrders = Order::with(['user', 'event'])->latest()->take(5)->get();
+        $recentOrders = Order::with(['user', 'event', 'tipePembayaran'])->latest()->take(5)->get();
 
         return view('admin.dashboard', compact('totalEvents', 'totalCategories', 'totalOrders', 'totalTickets', 'recentOrders'));
     }

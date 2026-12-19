@@ -136,6 +136,23 @@
                 </div>
 
                 <div class="bt-summary__divider"></div>
+
+                <div class="bt-pay">
+                    <p class="bt-label" id="paymentTitle">Metode Pembayaran</p>
+                    <div class="bt-pay__options" role="radiogroup" aria-labelledby="paymentTitle">
+                        @forelse ($paymentTypes as $paymentType)
+                            <label class="bt-pay__option">
+                                <input type="radio" name="tipe_pembayaran_id" value="{{ $paymentType->id }}" class="bt-pay__radio">
+                                <span class="bt-pay__name">{{ $paymentType->nama }}</span>
+                            </label>
+                        @empty
+                            <p class="bt-summary__note">Belum ada metode pembayaran tersedia.</p>
+                        @endforelse
+                    </div>
+                    <p id="paymentError" class="bt-error" hidden>Pilih metode pembayaran terlebih dahulu.</p>
+                </div>
+
+                <div class="bt-summary__divider"></div>
                 <div class="bt-summary__row">
                     <span>Total</span>
                     <strong id="modalTotal">Rp 0</strong>
@@ -244,10 +261,19 @@
             }
 
             // Checkout modal
+            const paymentErrorEl = document.getElementById('paymentError');
+
+            document.querySelectorAll('input[name="tipe_pembayaran_id"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    if (paymentErrorEl) paymentErrorEl.hidden = true;
+                });
+            });
+
             window.openCheckout = function () {
                 const modal = document.getElementById('checkout_modal');
                 const modalItems = document.getElementById('modalItems');
                 const modalTotal = document.getElementById('modalTotal');
+                if (paymentErrorEl) paymentErrorEl.hidden = true;
 
                 let itemsHtml = '';
                 let total = 0;
@@ -288,6 +314,14 @@
                     return;
                 }
 
+                const paymentRadio = document.querySelector('input[name="tipe_pembayaran_id"]:checked');
+                if (!paymentRadio) {
+                    if (paymentErrorEl) paymentErrorEl.hidden = false;
+                    btn.removeAttribute('disabled');
+                    btn.textContent = 'Konfirmasi';
+                    return;
+                }
+
                 try {
                     const res = await fetch("{{ route('orders.store') }}", {
                         method: 'POST',
@@ -296,12 +330,23 @@
                             'Accept': 'application/json',
                             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                         },
-                        body: JSON.stringify({ event_id: {{ $event->id }}, items })
+                        body: JSON.stringify({
+                            event_id: {{ $event->id }},
+                            tipe_pembayaran_id: Number(paymentRadio.value),
+                            items
+                        })
                     });
 
                     if (!res.ok) {
                         const text = await res.text();
-                        throw new Error(text || 'Gagal membuat pesanan');
+                        let message = text || 'Gagal membuat pesanan';
+                        try {
+                            const parsed = JSON.parse(text);
+                            message = parsed.message || message;
+                        } catch (_) {
+                            // keep raw text
+                        }
+                        throw new Error(message);
                     }
 
                     const data = await res.json();

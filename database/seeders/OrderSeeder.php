@@ -14,12 +14,14 @@ class OrderSeeder extends Seeder
             [
                 'user_id' => 2,
                 'event_id' => 1,
+                'tipe_pembayaran_id' => 1,
                 'order_date' => '2024-07-01 14:30:00',
                 'total_harga' => 1500000,
             ],
             [
                 'user_id' => 2,
                 'event_id' => 2,
+                'tipe_pembayaran_id' => 1,
                 'order_date' => '2024-07-02 10:15:00',
                 'total_harga' => 200000,
             ],

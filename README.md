@@ -58,7 +58,7 @@ Buka http://localhost:8000
 
 ## Fitur Tambahan (Capstone)
 
-- **Manajemen Tipe Pembayaran (CRUD)** — admin dapat menambah, melihat, memperbarui, dan menghapus metode pembayaran (Transfer Bank, E-Wallet, Cash, dll.) di `/admin/payment-types`. Detail teknis: [DOKUMENTASI.md](DOKUMENTASI.md) bagian *Soal 1*.
+- **Manajemen Tipe Pembayaran (CRUD)** — admin dapat menambah, melihat, memperbarui, dan menghapus metode pembayaran (Transfer Bank, E-Wallet, Cash, dll.) di `/admin/payment-types`. Tipe pembayaran dipilih pembeli di modal checkout sebelum konfirmasi, lalu tampil di riwayat pembelian pembeli dan riwayat transaksi admin. Detail teknis: [DOKUMENTASI.md](DOKUMENTASI.md) bagian *Soal 1*.
 
 ## Screenshots
 
@@ -71,6 +71,10 @@ Buka http://localhost:8000
 | Detail Event | Login |
 |---|---|
 | ![Detail Event](docs/screenshots/event-detail.png) | ![Login](docs/screenshots/login.png) |
+
+| Pilih Metode Pembayaran (Checkout) | |
+|---|---|
+| ![Checkout Pembayaran](docs/screenshots/checkout-payment.png) | |
 
 | Riwayat Pembelian | Detail Order |
 |---|---|
@@ -93,3 +97,7 @@ Buka http://localhost:8000
 | Riwayat Transaksi Admin | Manajemen Tipe Pembayaran |
 |---|---|
 | ![Riwayat Transaksi](docs/screenshots/admin-histories.png) | ![Manajemen Tipe Pembayaran](docs/screenshots/admin-payment-types.png) |
+
+| Detail Pemesanan Admin | |
+|---|---|
+| ![Detail Pemesanan](docs/screenshots/admin-order-detail.png) | |

@@ -39,6 +39,12 @@
                                         {{ $order->order_date->locale('id')->translatedFormat('d F Y, H:i') }}
                                     </p>
                                     <p class="bt-order-card__event">{{ $order->event?->judul ?? 'Event' }}</p>
+                                    <div class="bt-order-card__pay">
+                                        <span class="bt-badge">
+                                            <x-user.icon name="receipt" />
+                                            {{ $order->tipePembayaran?->nama ?? 'Tipe pembayaran tidak tersedia' }}
+                                        </span>
+                                    </div>
                                 </div>
 
                                 <div class="bt-order-card__right">

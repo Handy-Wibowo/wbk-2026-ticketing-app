@@ -16,7 +16,7 @@ class OrderController extends Controller
     public function index()
     {
         $user = Auth::user() ?? \App\Models\User::first();
-        $orders = Order::where('user_id', $user->id)->with('event')->orderBy('created_at', 'desc')->get();
+        $orders = Order::where('user_id', $user->id)->with(['event', 'tipePembayaran'])->orderBy('created_at', 'desc')->get();
 
         return view('orders.index', compact('orders'));
     }
@@ -24,7 +24,7 @@ class OrderController extends Controller
     // show a specific order
     public function show(Order $order)
     {
-        $order->load('detailOrders.tiket', 'event');
+        $order->load('detailOrders.tiket', 'event', 'tipePembayaran');
         return view('orders.show', compact('order'));
     }
 
@@ -33,9 +33,13 @@ class OrderController extends Controller
     {
         $data = $request->validate([
             'event_id' => 'required|exists:events,id',
+            'tipe_pembayaran_id' => 'required|integer|exists:tipe_pembayarans,id',
             'items' => 'required|array|min:1',
             'items.*.tiket_id' => 'required|integer|exists:tikets,id',
             'items.*.jumlah' => 'required|integer|min:1',
+        ], [
+            'tipe_pembayaran_id.required' => 'Pilih tipe pembayaran terlebih dahulu.',
+            'tipe_pembayaran_id.exists' => 'Tipe pembayaran tidak valid.',
         ]);
 
         $user = Auth::user();
@@ -56,6 +60,7 @@ class OrderController extends Controller
                 $order = Order::create([
                     'user_id' => $user->id,
                     'event_id' => $data['event_id'],
+                    'tipe_pembayaran_id' => $data['tipe_pembayaran_id'],
                     'order_date' => Carbon::now(),
                     'total_harga' => $total,
                 ]);

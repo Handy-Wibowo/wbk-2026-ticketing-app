@@ -50,6 +50,12 @@ class PaymentTypeController extends Controller
     public function destroy(string $id)
     {
         $paymentType = TipePembayaran::findOrFail($id);
+
+        if ($paymentType->orders()->exists()) {
+            return redirect()->route('admin.payment-types.index')
+                ->with('error', 'Tipe pembayaran masih digunakan oleh transaksi dan tidak dapat dihapus.');
+        }
+
         $paymentType->delete();
 
         return redirect()->route('admin.payment-types.index')->with('success', 'Tipe pembayaran berhasil dihapus.');

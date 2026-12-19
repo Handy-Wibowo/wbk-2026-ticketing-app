@@ -68,6 +68,13 @@
                     <div class="bt-summary__divider"></div>
 
                     <div class="bt-summary__row">
+                        <span>Metode Pembayaran</span>
+                        <span class="bt-summary__value">{{ $order->tipePembayaran?->nama ?? '-' }}</span>
+                    </div>
+
+                    <div class="bt-summary__divider"></div>
+
+                    <div class="bt-summary__row">
                         <span>Total</span>
                         <strong>Rp {{ number_format($order->total_harga, 0, ',', '.') }}</strong>
                     </div>

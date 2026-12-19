@@ -26,6 +26,7 @@
                             <th class="adm-table__num">No</th>
                             <th>Nama Pembeli</th>
                             <th>Event</th>
+                            <th>Metode Pembayaran</th>
                             <th>Tanggal Pembelian</th>
                             <th>Total Harga</th>
                             <th>Aksi</th>
@@ -40,6 +41,9 @@
                                     <div class="adm-table__muted">Order #{{ $history->id }}</div>
                                 </td>
                                 <td>{{ $history->event?->judul ?? '-' }}</td>
+                                <td>
+                                    <span class="adm-count-pill">{{ $history->tipePembayaran?->nama ?? '-' }}</span>
+                                </td>
                                 <td class="adm-table__muted">{{ $history->created_at->format('d M Y') }}</td>
                                 <td class="adm-table__price">Rp {{ number_format($history->total_harga, 0, ',', '.') }}</td>
                                 <td>
@@ -51,7 +55,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="adm-table__empty">Tidak ada history pembelian tersedia.</td>
+                                <td colspan="7" class="adm-table__empty">Tidak ada history pembelian tersedia.</td>
                             </tr>
                         @endforelse
                     </tbody>

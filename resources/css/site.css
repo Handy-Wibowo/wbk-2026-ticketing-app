@@ -2122,6 +2122,67 @@ dialog.bt-modal::backdrop {
     margin-top: 4px;
 }
 
+/* ---------- payment picker (checkout modal) ---------- */
+.bt-pay {
+    display: grid;
+    gap: 10px;
+}
+
+.bt-pay__options {
+    display: grid;
+    gap: 8px;
+}
+
+.bt-pay__option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 10px 16px;
+    border: 1px solid var(--bt-line);
+    border-radius: var(--bt-radius-lg);
+    background: var(--bt-surface);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bt-pay__option:hover {
+    border-color: var(--bt-accent);
+}
+
+.bt-pay__radio {
+    appearance: none;
+    -webkit-appearance: none;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex: none;
+    border: 2px solid var(--bt-line);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.bt-pay__radio:checked {
+    border-color: var(--bt-accent);
+    background: var(--bt-accent);
+    box-shadow: inset 0 0 0 4.5px var(--bt-surface);
+}
+
+.bt-pay__option:has(.bt-pay__radio:checked) {
+    border-color: var(--bt-accent);
+    background: color-mix(in srgb, var(--bt-accent) 5%, var(--bt-surface));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bt-accent) 14%, transparent);
+}
+
+.bt-pay__name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--bt-ink);
+}
+
 /* ---------- orders ---------- */
 .bt-order-list {
     display: grid;
@@ -2185,6 +2246,10 @@ dialog.bt-modal::backdrop {
     margin-top: 8px;
     font-size: 15px;
     color: var(--bt-ink);
+}
+
+.bt-order-card__pay {
+    margin-top: 10px;
 }
 
 .bt-order-card__right {

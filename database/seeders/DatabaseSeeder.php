@@ -17,10 +17,10 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CategorySeeder::class,
             UserSeeder::class,
+            PaymentTypeSeeder::class,
             EventSeeder::class,
             TicketSeeder::class,
             OrderSeeder::class,
-            PaymentTypeSeeder::class,
         ]);
     }
 }

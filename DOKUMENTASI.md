@@ -1296,6 +1296,40 @@ Sidebar admin (`resources/views/components/admin/sidebar.blade.php`) ditambah me
 - Guard: guest `/admin/payment-types` → 302 `/login`; user biasa → 302 `/login` dan sesi logout; POST guest tanpa CSRF → 419
 - Mobile 390px: link sidebar terlihat di drawer, tidak ada horizontal overflow
 
+### Integrasi Tipe Pembayaran ke Checkout & Riwayat
+
+Tipe pembayaran tidak hanya dikelola admin, tetapi juga dipakai saat checkout dan ditampilkan di riwayat:
+
+| Bagian | Perubahan |
+|---|---|
+| Tabel `orders` | Kolom baru `tipe_pembayaran_id` (FK nullable ke `tipe_pembayarans`, `nullOnDelete`) — migration `2026_12_19_190000_add_tipe_pembayaran_id_to_orders_table.php`. Transaksi lama di-backfill ke tipe pembayaran pertama (`Transfer Bank`). |
+| Model `Order` | `tipe_pembayaran_id` di `$fillable` + relasi `tipePembayaran()` (`belongsTo`). `TipePembayaran` punya relasi `orders()` (`hasMany`). |
+| `User\EventController@show` | Mengirim `$paymentTypes` (urut `id`) ke halaman detail event. |
+| `events/show.blade.php` | Di modal **Konfirmasi Pembelian** (sebelum klik Konfirmasi) ada bagian **Metode Pembayaran** berisi radio pilihan dari tabel `tipe_pembayarans` + pesan error inline "Pilih metode pembayaran terlebih dahulu." bila belum dipilih. |
+| `User\OrderController@store` | Validasi `tipe_pembayaran_id: required\|integer\|exists:tipe_pembayarans,id` (pesan: "Pilih tipe pembayaran terlebih dahulu." / "Tipe pembayaran tidak valid."), disimpan ke `orders.tipe_pembayaran_id` dalam transaksi yang sama. |
+| Riwayat pembeli (`orders/index`) | Badge metode pembayaran pada setiap kartu order. Detail order (`orders/show`) menampilkan baris **Metode Pembayaran** di Rincian Pesanan. |
+| Riwayat admin (`admin/history/*`) | Kolom **Metode Pembayaran** di tabel daftar transaksi dan baris **Metode Pembayaran** di Detail Pemesanan. `HistoriesController` + `DashboardController` eager-load `tipePembayaran`. |
+| `PaymentTypeController@destroy` | Menolak hapus bila tipe pembayaran masih dipakai order: toast error "Tipe pembayaran masih digunakan oleh transaksi dan tidak dapat dihapus." |
+| Seeder | `PaymentTypeSeeder` dijalankan sebelum `OrderSeeder`; dua order contoh memakai `tipe_pembayaran_id = 1`. |
+
+**Testing Integrasi Checkout & Riwayat:**
+
+1. Login sebagai user, buka detail event, pilih tiket, klik **Checkout**
+2. Di modal **Konfirmasi Pembelian**, pilih salah satu **Metode Pembayaran** (Transfer Bank / E-Wallet / Cash)
+3. Klik **Konfirmasi** → redirect ke **Riwayat Pembelian**, order baru menampilkan badge metode yang dipilih
+4. Buka **Lihat Detail** → baris **Metode Pembayaran** sesuai pilihan
+5. Login admin → **History Pembelian** → kolom Metode Pembayaran terisi; buka **Detail** → baris Metode Pembayaran terisi
+6. Di **Manajemen Tipe Pembayaran**, coba hapus tipe yang dipakai transaksi → ditolak dengan toast error
+
+**Verifikasi (browser + HTTP):**
+
+- Modal checkout menampilkan opsi `Transfer Bank`, `E-Wallet`, `Cash`; klik Konfirmasi tanpa memilih → error inline "Pilih metode pembayaran terlebih dahulu.", modal tetap terbuka; setelah memilih E-Wallet error hilang
+- Konfirmasi dengan E-Wallet → `POST /orders` 200, redirect `/orders`, toast "Pesanan berhasil dibuat.", kartu order baru menampilkan badge `E-Wallet`; halaman detail menampilkan `Metode Pembayaran E-Wallet`
+- API: tanpa `tipe_pembayaran_id` → 422; `tipe_pembayaran_id: 9999` → 422 (pesan validasi `tipe_pembayaran_id`)
+- Admin: History Pembelian menampilkan kolom Metode Pembayaran (E-Wallet/Transfer Bank), Detail Pemesanan menampilkan baris Metode Pembayaran; hapus E-Wallet (dipakai order #7) → ditolak "Tipe pembayaran masih digunakan oleh transaksi dan tidak dapat dihapus.", data tetap 3
+- `migrate:fresh --seed` di database sementara → 2 order contoh terisi `Transfer Bank`, 3 tipe pembayaran tersedia
+- Mobile 390px: modal checkout muat (lebar 358px), opsi 306px, tanpa horizontal overflow, radio terpilih menampilkan titik biru
+
 ---
 
 ## Akun Seeder
@@ -1305,7 +1339,7 @@ Sidebar admin (`resources/views/components/admin/sidebar.blade.php`) ditambah me
 | Admin | `admin@gmail.com` | `password` |
 | User | `user@gmail.com` | `password` |
 
-Tipe pembayaran awal (tabel `tipe_pembayarans`): `Transfer Bank`, `E-Wallet`, `Cash`.
+Tipe pembayaran awal (tabel `tipe_pembayarans`): `Transfer Bank`, `E-Wallet`, `Cash`. Order contoh di seeder memakai `Transfer Bank`.
 
 ---
 
