@@ -1228,12 +1228,84 @@ Edit `resources/views/components/user/navigation.blade.php`, arahkan menu **Riwa
 
 ---
 
+## Soal 1: Manajemen Tipe Pembayaran (Capstone Challenge)
+
+**Tujuan:** menambahkan fitur CRUD tipe pembayaran di panel admin agar admin dapat mengelola metode pembayaran yang tersedia di sistem (transfer bank, e-wallet, cash, dan lainnya).
+
+### Database
+
+Tabel `tipe_pembayarans` — migration `2026_12_19_180000_create_tipe_pembayarans_table.php`:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| `id` | bigint unsigned, PK | auto increment |
+| `nama` | varchar(255), unique | nama tipe pembayaran |
+| `created_at`, `updated_at` | timestamp | |
+
+### Model
+
+`app/Models/TipePembayaran.php` — `$fillable = ['nama']`.
+
+### Controller
+
+`app/Http/Controllers/Admin/PaymentTypeController.php`:
+
+| Method | Fungsi | Validasi |
+|---|---|---|
+| `index` | menampilkan daftar tipe pembayaran | — |
+| `store` | menambah tipe pembayaran | `nama: required\|string\|max:255\|unique:tipe_pembayarans,nama` |
+| `update` | memperbarui nama tipe pembayaran | `nama: required\|string\|max:255\|unique:tipe_pembayarans,nama,{id}` |
+| `destroy` | menghapus tipe pembayaran | — |
+
+Pesan validasi dalam Bahasa Indonesia: "Nama tipe pembayaran wajib diisi." dan "Nama tipe pembayaran sudah terdaftar."
+
+### Route
+
+Route resource di dalam group middleware `admin` dengan prefix `/admin` dan nama `admin.*`:
+
+| Method | URI | Name | Action |
+|---|---|---|---|
+| GET | `/admin/payment-types` | `admin.payment-types.index` | `PaymentTypeController@index` |
+| POST | `/admin/payment-types` | `admin.payment-types.store` | `PaymentTypeController@store` |
+| PUT/PATCH | `/admin/payment-types/{payment_type}` | `admin.payment-types.update` | `PaymentTypeController@update` |
+| DELETE | `/admin/payment-types/{payment_type}` | `admin.payment-types.destroy` | `PaymentTypeController@destroy` |
+
+### View
+
+`resources/views/admin/payment-type/index.blade.php` memakai layout admin yang sama dengan modul lain: panel tabel (No, Nama Tipe Pembayaran, Aksi) dan tiga `<dialog>` modal (`#add_modal`, `#edit_modal`, `#delete_modal`) dengan fungsi `openEditModal()` dan `openDeleteModal()`.
+
+Sidebar admin (`resources/views/components/admin/sidebar.blade.php`) ditambah menu **Manajemen Tipe Pembayaran** dengan ikon `receipt` setelah Manajemen Event.
+
+### Seeder
+
+`database/seeders/PaymentTypeSeeder.php` (dipanggil di `DatabaseSeeder`) mengisi data awal: **Transfer Bank**, **E-Wallet**, **Cash**.
+
+### Testing Fitur Manajemen Tipe Pembayaran
+
+1. Login sebagai admin (`admin@gmail.com` / `password`), klik **Manajemen Tipe Pembayaran** di sidebar
+2. Klik **Tambah Tipe Pembayaran**, isi nama (mis. `QRIS`), klik **Simpan** — toast sukses, baris baru muncul
+3. Tambah nama yang sama — muncul toast error "Nama tipe pembayaran sudah terdaftar."
+4. Klik **Edit** pada baris, ubah nama, klik **Simpan** — toast sukses, nama berubah
+5. Klik **Hapus** pada baris, konfirmasi — toast sukses, baris hilang
+6. Akses `/admin/payment-types` sebagai guest atau user biasa — diarahkan ke `/login`
+
+**Verifikasi (browser + HTTP):**
+
+- `php artisan migrate` + `PaymentTypeSeeder` → 3 baris awal (`Transfer Bank`, `E-Wallet`, `Cash`); `migrate:fresh --seed` di database sementara juga terisi lengkap
+- CRUD via browser: create `QRIS` → toast "Tipe pembayaran berhasil ditambahkan."; duplikat → error "Nama tipe pembayaran sudah terdaftar."; nama kosong/spasi → error "Nama tipe pembayaran wajib diisi."; edit → toast "Tipe pembayaran berhasil diperbarui."; delete → toast "Tipe pembayaran berhasil dihapus."; 0 console error
+- Guard: guest `/admin/payment-types` → 302 `/login`; user biasa → 302 `/login` dan sesi logout; POST guest tanpa CSRF → 419
+- Mobile 390px: link sidebar terlihat di drawer, tidak ada horizontal overflow
+
+---
+
 ## Akun Seeder
 
 | Role | Email | Password |
 |---|---|---|
 | Admin | `admin@gmail.com` | `password` |
 | User | `user@gmail.com` | `password` |
+
+Tipe pembayaran awal (tabel `tipe_pembayarans`): `Transfer Bank`, `E-Wallet`, `Cash`.
 
 ---
 

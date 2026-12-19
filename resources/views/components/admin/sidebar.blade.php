@@ -24,6 +24,12 @@
             <span>Manajemen Event</span>
         </a>
 
+        <a href="{{ route('admin.payment-types.index') }}" class="adm-nav__link {{ request()->routeIs('admin.payment-types.*') ? 'is-active' : '' }}"
+            @if (request()->routeIs('admin.payment-types.*')) aria-current="page" @endif>
+            <x-user.icon name="receipt" />
+            <span>Manajemen Tipe Pembayaran</span>
+        </a>
+
         <a href="{{ route('admin.histories.index') }}" class="adm-nav__link {{ request()->routeIs('admin.histories.*') ? 'is-active' : '' }}"
             @if (request()->routeIs('admin.histories.*')) aria-current="page" @endif>
             <x-user.icon name="history" />

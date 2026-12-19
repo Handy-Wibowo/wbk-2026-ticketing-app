@@ -56,6 +56,10 @@ Buka http://localhost:8000
 13. Detail Event
 14. Order Tiket
 
+## Fitur Tambahan (Capstone)
+
+- **Manajemen Tipe Pembayaran (CRUD)** — admin dapat menambah, melihat, memperbarui, dan menghapus metode pembayaran (Transfer Bank, E-Wallet, Cash, dll.) di `/admin/payment-types`. Detail teknis: [DOKUMENTASI.md](DOKUMENTASI.md) bagian *Soal 1*.
+
 ## Screenshots
 
 ### Halaman Pembeli
@@ -86,6 +90,6 @@ Buka http://localhost:8000
 |---|---|
 | ![Detail Event](docs/screenshots/admin-event-detail.png) | ![Manajemen Kategori](docs/screenshots/admin-categories.png) |
 
-| Riwayat Transaksi Admin | |
+| Riwayat Transaksi Admin | Manajemen Tipe Pembayaran |
 |---|---|
-| ![Riwayat Transaksi](docs/screenshots/admin-histories.png) | |
+| ![Riwayat Transaksi](docs/screenshots/admin-histories.png) | ![Manajemen Tipe Pembayaran](docs/screenshots/admin-payment-types.png) |
