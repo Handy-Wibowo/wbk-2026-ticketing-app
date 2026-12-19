@@ -1,25 +1,30 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
-    </div>
+<x-guest-layout title="Lupa Password" kicker="Pemulihan Akun" heading="Lupa password?" sub="Masukkan email akunmu — kami kirimkan tautan untuk membuat password baru.">
+    @if (session('status'))
+        <div class="bt-status" role="status" style="margin-top: 20px">{{ session('status') }}</div>
+    @endif
 
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('password.email') }}">
+    <form method="POST" action="{{ route('password.email') }}" class="bt-form" novalidate>
         @csrf
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="bt-field">
+            <label for="email" class="bt-label">Email</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                class="bt-input @error('email') is-invalid @enderror" placeholder="nama@email.com">
+            @error('email')
+                <p class="bt-error">{{ $message }}</p>
+            @enderror
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
+        <div class="bt-form__actions">
+            <button type="submit" class="bt-btn bt-btn--accent bt-btn--block">
+                <span class="bt-btn__label">Kirim Tautan Reset</span>
+                <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
+            </button>
         </div>
     </form>
+
+    <p class="bt-auth__alt" style="margin-top: 18px">
+        Ingat passwordmu?
+        <a href="{{ route('login') }}">Kembali ke login</a>
+    </p>
 </x-guest-layout>

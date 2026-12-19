@@ -1,47 +1,67 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<x-guest-layout title="Masuk" kicker="Akun BengTix" heading="Masuk ke akunmu" sub="Login untuk checkout tiket dan melihat riwayat pembelian.">
+    @if (session('status'))
+        <div class="bt-status" role="status" style="margin-top: 20px">{{ session('status') }}</div>
+    @endif
 
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ route('login') }}" class="bt-form" novalidate>
         @csrf
 
         <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="bt-field">
+            <label for="email" class="bt-label">Email</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
+                class="bt-input @error('email') is-invalid @enderror" placeholder="nama@email.com">
+            @error('email')
+                <p class="bt-error">{{ $message }}</p>
+            @enderror
         </div>
 
         <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div class="bt-field">
+            <div class="bt-field__row">
+                <label for="password" class="bt-label">Password</label>
+                @if (Route::has('password.request'))
+                    <a class="bt-link-inline" href="{{ route('password.request') }}">Lupa password?</a>
+                @endif
+            </div>
+            <div class="bt-password">
+                <input id="password" type="password" name="password" required autocomplete="current-password"
+                    class="bt-input @error('password') is-invalid @enderror" placeholder="Masukkan password">
+                <button type="button" class="bt-password__toggle" data-password-toggle="password" aria-label="Tampilkan password">Lihat</button>
+            </div>
+            @error('password')
+                <p class="bt-error">{{ $message }}</p>
+            @enderror
         </div>
 
         <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+        <label for="remember_me" class="bt-check">
+            <input id="remember_me" type="checkbox" name="remember">
+            <span>Ingat saya di perangkat ini</span>
+        </label>
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
+        <div class="bt-form__actions">
+            <button type="submit" class="bt-btn bt-btn--accent bt-btn--block">
+                <span class="bt-btn__label">Masuk</span>
+                <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
+            </button>
         </div>
     </form>
+
+    <p class="bt-auth__alt" style="margin-top: 18px">
+        Belum punya akun?
+        <a href="{{ route('register') }}">Register</a>
+    </p>
+
+    <div class="bt-demo">
+        <p class="bt-demo__title">Akun demo seeder</p>
+        <div class="bt-demo__row">
+            <span>Admin — <code>admin@gmail.com</code></span>
+            <button type="button" class="bt-demo__btn" data-fill-email="admin@gmail.com" data-fill-password="password">Isi otomatis</button>
+        </div>
+        <div class="bt-demo__row">
+            <span>User — <code>user@gmail.com</code></span>
+            <button type="button" class="bt-demo__btn" data-fill-email="user@gmail.com" data-fill-password="password">Isi otomatis</button>
+        </div>
+    </div>
 </x-guest-layout>

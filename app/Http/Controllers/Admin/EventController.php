@@ -11,7 +11,7 @@ class EventController extends Controller
 {
     public function index()
     {
-        $events = Event::all();
+        $events = Event::with(['kategori', 'tikets'])->withCount('tikets')->get();
         return view('admin.event.index', compact('events'));
     }
 

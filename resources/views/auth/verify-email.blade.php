@@ -1,31 +1,20 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
-    </div>
-
+<x-guest-layout title="Verifikasi Email" kicker="Verifikasi Akun" heading="Cek emailmu" sub="Terima kasih sudah mendaftar! Sebelum mulai, verifikasi emailmu lewat tautan yang baru saja kami kirim. Jika tidak menerima email, kami dengan senang hati mengirim ulang.">
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-green-600">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
+        <div class="bt-status" role="status" style="margin-top: 20px">
+            Tautan verifikasi baru telah dikirim ke alamat email yang kamu gunakan saat mendaftar.
         </div>
     @endif
 
-    <div class="mt-4 flex items-center justify-between">
-        <form method="POST" action="{{ route('verification.send') }}">
-            @csrf
+    <form method="POST" action="{{ route('verification.send') }}" class="bt-form">
+        @csrf
+        <button type="submit" class="bt-btn bt-btn--accent bt-btn--block">
+            <span class="bt-btn__label">Kirim Ulang Email Verifikasi</span>
+            <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
+        </button>
+    </form>
 
-            <div>
-                <x-primary-button>
-                    {{ __('Resend Verification Email') }}
-                </x-primary-button>
-            </div>
-        </form>
-
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-
-            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                {{ __('Log Out') }}
-            </button>
-        </form>
-    </div>
+    <form method="POST" action="{{ route('logout') }}" style="margin-top: 14px; text-align: center">
+        @csrf
+        <button type="submit" class="bt-link-inline" style="background: none; border: 0; cursor: pointer">Log Out</button>
+    </form>
 </x-guest-layout>

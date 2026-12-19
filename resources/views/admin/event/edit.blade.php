@@ -1,144 +1,135 @@
 <x-layouts.admin title="Edit Event">
-    <div class="container mx-auto p-10">
-        <div class="card bg-base-100 shadow-sm">
-            <div class="card-body">
-                <h2 class="card-title text-2xl mb-6">Edit Event</h2>
-
-                <form id="eventForm" class="space-y-4" method="post"
-                    action="{{ route('admin.events.update', $event->id) }}" enctype="multipart/form-data">
-                    @csrf
-                    @method('PUT')
-                    <!-- Nama Event -->
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text font-semibold">Judul Event</span>
-                        </label>
-                        <input type="text" name="judul" placeholder="Contoh: Konser Musik Rock"
-                            class="input input-bordered w-full" value="{{ $event->judul }}" required />
-                    </div>
-
-                    <!-- Deskripsi -->
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text font-semibold">Deskripsi</span>
-                        </label>
-                        <br>
-                        <textarea name="deskripsi" placeholder="Deskripsi lengkap tentang event..."
-                            class="textarea textarea-bordered h-24 w-full" required>{{ $event->deskripsi }}</textarea>
-                    </div>
-
-                    <!-- Tanggal & Waktu -->
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text font-semibold">Tanggal & Waktu</span>
-                        </label>
-                        <input type="datetime-local" name="tanggal_waktu" class="input input-bordered w-full"
-                            value="{{ $event->tanggal_waktu->format('Y-m-d\TH:i') }}" required />
-                    </div>
-
-                    <!-- Lokasi -->
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text font-semibold">Lokasi</span>
-                        </label>
-                        <input type="text" name="lokasi" placeholder="Contoh: Stadion Utama"
-                            class="input input-bordered w-full" value="{{ $event->lokasi }}" required />
-                    </div>
-
-                    <!-- Kategori -->
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text font-semibold">Kategori</span>
-                        </label>
-                        <select name="kategori_id" class="select select-bordered w-full" required>
-                            <option value="" disabled selected>Pilih Kategori</option>
-                            @foreach ($categories as $category)
-                                <option value="{{ $category->id }}"
-                                    {{ $category->id == $event->kategori_id ? 'selected' : '' }}>
-                                    {{ $category->nama }}
-                                </option>
-                            @endforeach
-
-                        </select>
-                    </div>
-
-                    <!-- Upload Gambar -->
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text font-semibold">Gambar Event</span>
-                        </label>
-                        <input type="file" name="gambar" accept="image/*"
-                            class="file-input file-input-bordered w-full" />
-                        <label class="label">
-                            <span class="label-text-alt">Format: JPG, PNG, max 5MB</span>
-                        </label>
-                    </div>
-
-                    <!-- Preview Gambar -->
-                    <div id="imagePreview" class="overflow-hidden {{ $event->gambar ? '' : 'hidden' }}">
-                        <label class="label">
-                            <span class="label-text font-semibold">Preview Gambar</span>
-                        </label>
-                        <br>
-                        <div class="avatar max-w-sm">
-                            <div class="w-full rounded-lg">
-                                @if ($event->gambar)
-                                    @php
-                                        $gambarPath = str_starts_with($event->gambar, 'events/') ? $event->gambar : 'events/' . $event->gambar;
-                                    @endphp
-                                    <img id="previewImg" src="{{ asset('images/' . $gambarPath) }}"
-                                        alt="Preview">
-                                @else
-                                    <img id="previewImg" src="" alt="Preview">
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tombol Submit -->
-                    <div class="card-actions justify-end mt-6">
-                        <button type="reset" class="btn btn-ghost">Reset</button>
-                        <button type="submit" class="btn btn-primary">Simpan Event</button>
-                    </div>
-                </form>
+    <div class="adm-page">
+        <div class="adm-head">
+            <div>
+                <p class="bt-kicker">Katalog / Event</p>
+                <h1 class="adm-title">Edit Event</h1>
+                <p class="adm-sub">Perbarui informasi event. Biarkan gambar kosong jika tidak ingin mengganti gambar.</p>
+            </div>
+            <div class="adm-head__actions">
+                <a href="{{ route('admin.events.show', $event->id) }}" class="adm-btn adm-btn--ghost">
+                    <x-user.icon name="eye" />
+                    <span>Detail</span>
+                </a>
+                <a href="{{ route('admin.events.index') }}" class="adm-btn adm-btn--ghost">
+                    <x-user.icon name="left" />
+                    <span>Kembali</span>
+                </a>
             </div>
         </div>
 
-        <!-- Alert Success -->
-        <div id="successAlert" class="alert alert-success mt-4 hidden">
-            <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none"
-                viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span>Event berhasil disimpan!</span>
+        <div class="adm-form-card">
+            <form id="eventForm" class="adm-form" method="post"
+                action="{{ route('admin.events.update', $event->id) }}" enctype="multipart/form-data">
+                @csrf
+                @method('PUT')
+                <div class="adm-form-grid">
+                    <!-- Nama Event -->
+                    <div class="bt-field adm-field-full">
+                        <label class="bt-label" for="judul">Judul Event</label>
+                        <input id="judul" type="text" name="judul" placeholder="Contoh: Konser Musik Rock"
+                            class="bt-input @error('judul') is-invalid @enderror" value="{{ old('judul', $event->judul) }}" required />
+                        @error('judul') <p class="bt-error">{{ $message }}</p> @enderror
+                    </div>
+
+                    <!-- Deskripsi -->
+                    <div class="bt-field adm-field-full">
+                        <label class="bt-label" for="deskripsi">Deskripsi</label>
+                        <textarea id="deskripsi" name="deskripsi" placeholder="Deskripsi lengkap tentang event..."
+                            class="bt-input bt-input--textarea @error('deskripsi') is-invalid @enderror" required>{{ old('deskripsi', $event->deskripsi) }}</textarea>
+                        @error('deskripsi') <p class="bt-error">{{ $message }}</p> @enderror
+                    </div>
+
+                    <!-- Tanggal & Waktu -->
+                    <div class="bt-field">
+                        <label class="bt-label" for="tanggal_waktu">Tanggal &amp; Waktu</label>
+                        <input id="tanggal_waktu" type="datetime-local" name="tanggal_waktu"
+                            class="bt-input @error('tanggal_waktu') is-invalid @enderror"
+                            value="{{ old('tanggal_waktu', $event->tanggal_waktu->format('Y-m-d\TH:i')) }}" required />
+                        @error('tanggal_waktu') <p class="bt-error">{{ $message }}</p> @enderror
+                    </div>
+
+                    <!-- Lokasi -->
+                    <div class="bt-field">
+                        <label class="bt-label" for="lokasi">Lokasi</label>
+                        <input id="lokasi" type="text" name="lokasi" placeholder="Contoh: Stadion Utama"
+                            class="bt-input @error('lokasi') is-invalid @enderror"
+                            value="{{ old('lokasi', $event->lokasi) }}" required />
+                        @error('lokasi') <p class="bt-error">{{ $message }}</p> @enderror
+                    </div>
+
+                    <!-- Kategori -->
+                    <div class="bt-field">
+                        <label class="bt-label" for="kategori_id">Kategori</label>
+                        <select id="kategori_id" name="kategori_id" class="bt-input bt-input--select @error('kategori_id') is-invalid @enderror" required>
+                            <option value="" disabled>Pilih Kategori</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}" @selected((string) old('kategori_id', $event->kategori_id) === (string) $category->id)>
+                                    {{ $category->nama }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('kategori_id') <p class="bt-error">{{ $message }}</p> @enderror
+                    </div>
+
+                    <!-- Upload Gambar -->
+                    <div class="bt-field">
+                        <label class="bt-label" for="gambar">Gambar Event <span class="adm-table__muted" style="font-weight: 400">(opsional)</span></label>
+                        <input id="gambar" type="file" name="gambar" accept="image/*"
+                            class="bt-input @error('gambar') is-invalid @enderror" />
+                        <span class="bt-field__hint">Format: JPG, PNG · max 2MB</span>
+                        @error('gambar') <p class="bt-error">{{ $message }}</p> @enderror
+                    </div>
+
+                    <!-- Preview Gambar -->
+                    <div class="adm-preview adm-field-full">
+                        <span class="bt-label">Preview Gambar</span>
+                        <div id="imagePreview" class="adm-preview__frame {{ $event->gambar ? '' : 'is-hidden' }}">
+                            <img id="previewImg" src="{{ $event->imageUrl() }}" alt="Preview">
+                        </div>
+                        <span class="bt-field__hint" id="previewEmpty" @if ($event->gambar) style="display: none" @endif>Belum ada gambar.</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Submit -->
+                <div class="adm-form-actions">
+                    <button type="reset" class="bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo">Reset</button>
+                    <button type="submit" class="bt-btn bt-btn--accent bt-btn--sm bt-btn--solo">
+                        <span class="bt-btn__label">Simpan Event</span>
+                        <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
-    <script>
-        const form = document.getElementById('eventForm');
-        const fileInput = form.querySelector('input[type="file"]');
-        const imagePreview = document.getElementById('imagePreview');
-        const previewImg = document.getElementById('previewImg');
-        const successAlert = document.getElementById('successAlert');
+    @push('scripts')
+        <script>
+            const form = document.getElementById('eventForm');
+            const fileInput = form.querySelector('input[type="file"]');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+            const previewEmpty = document.getElementById('previewEmpty');
 
-        // Preview gambar saat dipilih
-        fileInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    previewImg.src = e.target.result;
-                    imagePreview.classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
-            }
-        });
+            // Preview gambar saat dipilih
+            fileInput.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        previewImg.src = e.target.result;
+                        imagePreview.classList.remove('is-hidden');
+                        previewEmpty.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
 
-        // Handle reset
-        form.addEventListener('reset', function() {
-            imagePreview.classList.add('hidden');
-            successAlert.classList.add('hidden');
-        });
-    </script>
+            // Handle reset (kembalikan ke gambar awal)
+            form.addEventListener('reset', function () {
+                imagePreview.classList.toggle('is-hidden', {{ $event->gambar ? 'false' : 'true' }});
+                previewEmpty.style.display = {{ $event->gambar ? "'none'" : "''" }};
+            });
+        </script>
+    @endpush
 </x-layouts.admin>

@@ -1,26 +1,105 @@
 <x-layouts.admin title="Dashboard Admin">
-    <div class="container mx-auto p-10">
-        <h1 class="text-3xl font-semibold mb-4">Dashboard Admin</h1>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
-            <div class="card bg-base-100 card-sm shadow-xs p-2">
-                <div class="card-body">
-                    <h2 class="card-title text-md">Total Event</h2>
-                    <p class="font-bold text-4xl">{{ $totalEvents ?? 0 }}</p>
-                </div>
+    <div class="adm-page">
+        <div class="adm-head">
+            <div>
+                <p class="bt-kicker"><span class="bt-dot" aria-hidden="true"></span> Ringkasan</p>
+                <h1 class="adm-title">Dashboard Admin</h1>
+                <p class="adm-sub">Ringkasan data utama BengTix — event, kategori, tiket, dan transaksi.</p>
             </div>
-            <div class="card bg-base-100 card-sm shadow-xs p-2">
-                <div class="card-body">
-                    <h2 class="card-title text-md">Kategori</h2>
-                    <p class="font-bold text-4xl">{{ $totalCategories ?? 0 }}</p>
-                </div>
-            </div>
-            <div class="card bg-base-100 card-sm shadow-xs p-2">
-                <div class="card-body">
-                    <h2 class="card-title text-md">Total Transaksi</h2>
-                    <p class="font-bold text-4xl">{{ $totalOrders ?? 0 }}</p>
-                </div>
+            <div class="adm-head__actions">
+                <a href="{{ route('admin.events.create') }}" class="adm-btn adm-btn--accent">
+                    <x-user.icon name="plus" />
+                    <span>Tambah Event</span>
+                </a>
+                <a href="{{ route('admin.histories.index') }}" class="adm-btn adm-btn--ghost">
+                    <x-user.icon name="history" />
+                    <span>History</span>
+                </a>
             </div>
         </div>
-    </div>
 
+        <div class="adm-stats">
+            <article class="adm-stat adm-stat--dark">
+                <div class="adm-stat__top">
+                    <span class="adm-stat__label">Total Event</span>
+                    <span class="adm-stat__icon"><x-user.icon name="calendar" /></span>
+                </div>
+                <div>
+                    <p class="adm-stat__num">{{ $totalEvents ?? 0 }}</p>
+                    <p class="adm-stat__hint" style="margin-top: 8px">Event terdaftar di katalog</p>
+                </div>
+            </article>
+
+            <article class="adm-stat adm-stat--accent">
+                <div class="adm-stat__top">
+                    <span class="adm-stat__label">Kategori</span>
+                    <span class="adm-stat__icon"><x-user.icon name="tag" /></span>
+                </div>
+                <div>
+                    <p class="adm-stat__num">{{ $totalCategories ?? 0 }}</p>
+                    <p class="adm-stat__hint" style="margin-top: 8px">Kategori event aktif</p>
+                </div>
+            </article>
+
+            <article class="adm-stat">
+                <div class="adm-stat__top">
+                    <span class="adm-stat__label">Total Transaksi</span>
+                    <span class="adm-stat__icon"><x-user.icon name="receipt" /></span>
+                </div>
+                <div>
+                    <p class="adm-stat__num">{{ $totalOrders ?? 0 }}</p>
+                    <p class="adm-stat__hint" style="margin-top: 8px">{{ number_format($totalTickets ?? 0, 0, ',', '.') }} tiket tersisa</p>
+                </div>
+            </article>
+        </div>
+
+        <section class="adm-panel" aria-labelledby="recent-title">
+            <div class="adm-panel__head">
+                <div>
+                    <h2 id="recent-title" class="adm-panel__title">Transaksi Terbaru</h2>
+                    <p class="adm-panel__sub">5 order terakhir yang masuk</p>
+                </div>
+                <a href="{{ route('admin.histories.index') }}" class="adm-btn adm-btn--ghost adm-btn--sm">
+                    <span>Lihat Semua</span>
+                    <x-user.icon name="arrow" />
+                </a>
+            </div>
+
+            <div class="adm-table-wrap">
+                <table class="adm-table">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Pembeli</th>
+                            <th>Event</th>
+                            <th>Tanggal</th>
+                            <th>Total</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($recentOrders ?? [] as $order)
+                            <tr>
+                                <td><span class="adm-count-pill">#{{ $order->id }}</span></td>
+                                <td>{{ $order->user?->name ?? '-' }}</td>
+                                <td>{{ $order->event?->judul ?? '-' }}</td>
+                                <td class="adm-table__muted">{{ $order->created_at->locale('id')->translatedFormat('d M Y') }}</td>
+                                <td class="adm-table__price">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</td>
+                                <td>
+                                    <a href="{{ route('admin.histories.show', $order->id) }}" class="adm-btn adm-btn--ghost adm-btn--sm">
+                                        <x-user.icon name="eye" />
+                                        <span>Detail</span>
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="adm-table__empty">Belum ada transaksi tersedia.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
 </x-layouts.admin>

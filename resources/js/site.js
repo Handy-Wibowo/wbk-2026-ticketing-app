@@ -81,6 +81,28 @@
         }, 4200);
     });
 
+    /* ---------- auth helpers: password visibility + demo fill ---------- */
+    document.querySelectorAll('[data-password-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const input = document.getElementById(btn.dataset.passwordToggle);
+            if (!input) return;
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.textContent = show ? 'Sembunyikan' : 'Lihat';
+            btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+        });
+    });
+
+    document.querySelectorAll('[data-fill-email]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            if (email) email.value = btn.dataset.fillEmail || '';
+            if (password) password.value = btn.dataset.fillPassword || '';
+            email?.focus();
+        });
+    });
+
     if (reduceMotion) return;
 
     /* ---------- scroll reveal ---------- */

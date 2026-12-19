@@ -1,39 +1,62 @@
 <x-layouts.admin title="History Pembelian">
-    <div class="container mx-auto p-10">
-        <div class="flex">
-            <h1 class="text-3xl font-semibold mb-4">History Pembelian</h1>
+    <div class="adm-page">
+        <div class="adm-head">
+            <div>
+                <p class="bt-kicker">Transaksi</p>
+                <h1 class="adm-title">History Pembelian</h1>
+                <p class="adm-sub">Pantau seluruh transaksi pembelian tiket yang dilakukan user.</p>
+            </div>
+            <div class="adm-head__actions">
+                <span class="adm-count-pill adm-count-pill--accent">{{ $histories->count() }} transaksi</span>
+            </div>
         </div>
-        <div class="overflow-x-auto rounded-box bg-white p-5 shadow-xs">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nama Pembeli</th>
-                        <th>Event</th>
-                        <th>Tanggal Pembelian</th>
-                        <th>Total Harga</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($histories as $index => $history)
-                    <tr>
-                        <th>{{ $index + 1 }}</th>
-                        <td>{{ $history->user->name }}</td>
-                        <td>{{ $history->event?->judul ?? '-' }}</td>
-                        <td>{{ $history->created_at->format('d M Y') }}</td>
-                        <td>{{ number_format($history->total_harga, 0, ',', '.') }}</td>
-                        <td>
-                            <a href="{{ route('admin.histories.show', $history->id) }}" class="btn btn-sm btn-info text-white">Detail</a>
-                        </td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="5" class="text-center">Tidak ada history pembelian tersedia.</td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+
+        <section class="adm-panel" aria-label="Daftar transaksi">
+            <div class="adm-panel__head">
+                <div>
+                    <h2 class="adm-panel__title">Daftar Transaksi</h2>
+                    <p class="adm-panel__sub">Diurutkan dari transaksi terbaru</p>
+                </div>
+            </div>
+
+            <div class="adm-table-wrap">
+                <table class="adm-table">
+                    <thead>
+                        <tr>
+                            <th class="adm-table__num">No</th>
+                            <th>Nama Pembeli</th>
+                            <th>Event</th>
+                            <th>Tanggal Pembelian</th>
+                            <th>Total Harga</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($histories as $index => $history)
+                            <tr>
+                                <td class="adm-table__num">{{ $index + 1 }}</td>
+                                <td>
+                                    <div class="adm-table__name">{{ $history->user->name }}</div>
+                                    <div class="adm-table__muted">Order #{{ $history->id }}</div>
+                                </td>
+                                <td>{{ $history->event?->judul ?? '-' }}</td>
+                                <td class="adm-table__muted">{{ $history->created_at->format('d M Y') }}</td>
+                                <td class="adm-table__price">Rp {{ number_format($history->total_harga, 0, ',', '.') }}</td>
+                                <td>
+                                    <a href="{{ route('admin.histories.show', $history->id) }}" class="adm-btn adm-btn--ghost adm-btn--sm">
+                                        <x-user.icon name="eye" />
+                                        <span>Detail</span>
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="adm-table__empty">Tidak ada history pembelian tersedia.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
 </x-layouts.admin>

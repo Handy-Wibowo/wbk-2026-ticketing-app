@@ -1,6 +1,6 @@
 # Credits & Inspiration
 
-The buyer-facing interface (homepage, event detail, purchase history) was redesigned after module 14 with a custom design system in `resources/css/site.css` and `resources/js/site.js`.
+The buyer-facing interface (homepage, event detail, purchase history) was redesigned after module 14 with a custom design system in `resources/css/site.css` and `resources/js/site.js`. The authentication pages (Breeze guest layout) and the admin panel (`resources/css/admin.css`, `resources/js/admin.js`) were then brought onto the same design system.
 
 ## Templates referenced
 
