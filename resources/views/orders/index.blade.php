@@ -1,34 +1,58 @@
-<x-layouts.app>
-  <section class="max-w-6xl mx-auto py-12 px-6">
-    <div class="flex items-center justify-between mb-6">
-      <h1 class="text-2xl font-bold">Riwayat Pembelian</h1>
-    </div>
-
-    <div class="space-y-4">
-      @forelse($orders as $order)
-        <article class="card lg:card-side bg-base-100 shadow-md overflow-hidden">
-          <figure class="lg:w-48">
-            <img
-              src="{{ $order->event?->gambar ? asset('images/' . (str_starts_with($order->event->gambar, 'events/') ? $order->event->gambar : 'events/' . $order->event->gambar)) : 'https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp' }}"
-              alt="{{ $order->event?->judul ?? 'Event' }}" class="w-full h-full object-cover" />
-          </figure>
-
-          <div class="card-body flex justify-between ">
-            <div>
-              <div class="font-bold">Order #{{ $order->id }}</div>
-              <div class="text-sm text-gray-500 mt-1">{{ $order->order_date->translatedFormat('d F Y, H:i') }}</div>
-              <div class="text-sm mt-2">{{ $order->event?->judul ?? 'Event' }}</div>
+<x-layouts.app title="Riwayat Pembelian — BengTix">
+    <section class="bt-page">
+        <div class="bt-container">
+            <div class="bt-page__head">
+                <div>
+                    <p class="bt-kicker">Akun Saya</p>
+                    <h1 class="bt-page__title">Riwayat Pembelian</h1>
+                    <p class="bt-page__sub">Semua tiket yang pernah kamu pesan tercatat di sini.</p>
+                </div>
+                <a href="{{ route('home') }}#events" class="bt-btn bt-btn--sm">
+                    <span class="bt-btn__label">Cari Event Lain</span>
+                    <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
+                </a>
             </div>
 
-            <div class="text-right">
-              <div class="font-bold text-lg">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</div>
-              <a href="{{ route('orders.show', $order) }}" class="btn btn-primary mt-3 text-white">Lihat Detail</a>
-            </div>
-          </div>
-        </article>
-      @empty
-        <div class="alert alert-info">Anda belum memiliki pesanan.</div>
-      @endforelse
-    </div>
-  </section>
+            @if ($orders->isEmpty())
+                <div class="bt-empty" data-reveal>
+                    <span class="bt-empty__icon"><x-user.icon name="ticket" /></span>
+                    <h3>Belum ada pesanan</h3>
+                    <p>Anda belum memiliki pesanan. Pilih event favoritmu dan checkout tiket pertamamu.</p>
+                    <a href="{{ route('home') }}#events" class="bt-btn">
+                        <span class="bt-btn__label">Jelajahi Event</span>
+                        <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
+                    </a>
+                </div>
+            @else
+                <div class="bt-order-list">
+                    @foreach ($orders as $order)
+                        <article class="bt-order-card" data-reveal style="--i: {{ $loop->index % 6 }}">
+                            <div class="bt-order-card__media">
+                                <img src="{{ $order->event?->imageUrl() ?? asset('images/konser.jpeg') }}"
+                                    alt="{{ $order->event?->judul ?? 'Event' }}" loading="lazy">
+                            </div>
+
+                            <div class="bt-order-card__body">
+                                <div>
+                                    <h2 class="bt-order-card__id">Order #{{ $order->id }}</h2>
+                                    <p class="bt-order-card__meta">
+                                        {{ $order->order_date->locale('id')->translatedFormat('d F Y, H:i') }}
+                                    </p>
+                                    <p class="bt-order-card__event">{{ $order->event?->judul ?? 'Event' }}</p>
+                                </div>
+
+                                <div class="bt-order-card__right">
+                                    <span class="bt-order-card__total">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</span>
+                                    <a href="{{ route('orders.show', $order) }}" class="bt-btn bt-btn--sm">
+                                        <span class="bt-btn__label">Lihat Detail</span>
+                                        <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </section>
 </x-layouts.app>

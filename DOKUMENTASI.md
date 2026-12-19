@@ -992,9 +992,11 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 File: `resources/views/home.blade.php`
 
-- Hero section biru: "Hi, Amankan Tiketmu yuk." / "BengTix: Beli tiket, auto asik."
-- Section **Event**: judul, deretan Category Pill (`Semua` + seluruh kategori dari database)
-- Grid event (`grid-cols-1 md:grid-cols-2 lg:grid-cols-4`) yang menampilkan `<x-user.event-card>` dengan data event
+- Hero split (teks + jendela foto event terdekat) dengan reveal kata "Hi, Amankan Tiketmu yuk." dan "BengTix: Beli tiket, auto asik." + CTA, statistik (event/kategori/tiket/transaksi), serta kartu "Event terdekat"
+- Section **Event**: judul, deretan Category Pill (`Semua` + seluruh kategori dari database), pencarian (`?search=`), urutan (`?sort=terdekat|termurah`), dan jumlah hasil
+- Grid event 3 kolom (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3`) yang menampilkan `<x-user.event-card>` dengan badge kategori, harga termurah, dan empty state saat filter kosong
+- Section **Cara Pesan** (3 langkah) dan footer dengan wordmark besar
+- Detail markup & motion ada di `resources/css/site.css` dan `resources/js/site.js` (lihat `CREDITS.md`)
 
 Penjelasan Category Pill:
 
@@ -1236,6 +1238,10 @@ Edit `resources/views/components/user/navigation.blade.php`, arahkan menu **Riwa
 ---
 
 ## Catatan Implementasi
+
+- **Redesign UI (setelah Module 14)** — tampilan pembeli (homepage, detail event, riwayat pembelian) dirombak memakai design system baru di `resources/css/site.css` + `resources/js/site.js` (palet pale-blue/navy/electric-blue, font National Park + Golos Text, kartu & pill rounded, masked text reveal, photo-window reveal, scroll reveal, count-up stat, pulsing dot, mobile overlay menu). Referensi & lisensi dicatat di `CREDITS.md`. Semua route, ID JavaScript checkout, dan alur modul tetap sama.
+- **Homepage query tambahan** — `HomeController@index` mendukung `?search=` (judul/lokasi), `?sort=terdekat|termurah`, data `$featured` untuk hero, dan `$stats` (event/kategori/tiket/transaksi).
+- **Gambar event** — helper `Event::imageUrl()` dipakai di view pembeli; placeholder artwork event diganti dengan gambar abstrak baru di `public/images/events/`.
 
 Penyesuaian kecil terhadap spesifikasi Notion agar aplikasi berjalan konsisten:
 
