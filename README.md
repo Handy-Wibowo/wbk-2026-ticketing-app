@@ -55,3 +55,37 @@ Buka http://localhost:8000
 12. Homepage Pembeli
 13. Detail Event
 14. Order Tiket
+
+## Screenshots
+
+### Halaman Pembeli
+
+| Homepage | Katalog Event |
+|---|---|
+| ![Homepage](docs/screenshots/homepage.png) | ![Katalog Event](docs/screenshots/homepage-events.png) |
+
+| Detail Event | Login |
+|---|---|
+| ![Detail Event](docs/screenshots/event-detail.png) | ![Login](docs/screenshots/login.png) |
+
+| Riwayat Pembelian | Detail Order |
+|---|---|
+| ![Riwayat Pembelian](docs/screenshots/orders.png) | ![Detail Order](docs/screenshots/order-detail.png) |
+
+| Homepage (Mobile) | Katalog Event (Mobile) |
+|---|---|
+| <img src="docs/screenshots/homepage-mobile.png" width="240" alt="Homepage Mobile"> | <img src="docs/screenshots/homepage-mobile-events.png" width="240" alt="Katalog Event Mobile"> |
+
+### Halaman Admin
+
+| Dashboard Admin | Manajemen Event |
+|---|---|
+| ![Dashboard Admin](docs/screenshots/admin-dashboard.png) | ![Manajemen Event](docs/screenshots/admin-events.png) |
+
+| Detail Event & Tiket | Manajemen Kategori |
+|---|---|
+| ![Detail Event](docs/screenshots/admin-event-detail.png) | ![Manajemen Kategori](docs/screenshots/admin-categories.png) |
+
+| Riwayat Transaksi Admin | |
+|---|---|
+| ![Riwayat Transaksi](docs/screenshots/admin-histories.png) | |
