@@ -6,6 +6,10 @@ Dokumentasi lengkap per modul (sesuai halaman Notion WBK 2026 – Ticketing App)
 
 Kredit desain & inspirasi template: [CREDITS.md](CREDITS.md)
 
+## Lisensi
+
+Aplikasi ini dilisensikan di bawah MIT + NO CLAUDE License (MITNC-1.0) — lihat [LICENSE](LICENSE).
+
 ## Kebutuhan
 
 - PHP >= 8.2 (ext: pdo_mysql, mbstring, fileinfo, gd, intl, zip)
