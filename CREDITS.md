@@ -11,5 +11,5 @@ The buyer-facing interface (homepage, event detail, purchase history) was redesi
 ## Assets & fonts
 
 - **National Park** and **Golos Text** typefaces via Google Fonts (SIL Open Font License).
-- **Logo (`public/assets/images/logo_bengkod.svg`) and seeded event artwork** (`public/images/events/*.jpg`, `public/images/konser.jpeg`) are generated placeholders created for this project.
+- **Logo (`public/assets/images/logo_bengkod.svg`) and seeded event artwork** (`public/events/*.jpg`, `public/images/konser.jpeg`) are generated placeholders created for this project.
 - No third-party JavaScript libraries were added; all motion is plain CSS + a small vanilla JS module (`resources/js/site.js`) guarded by `prefers-reduced-motion`.

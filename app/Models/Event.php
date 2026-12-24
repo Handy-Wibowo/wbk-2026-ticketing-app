@@ -51,7 +51,7 @@ class Event extends Model
 
         $path = str_starts_with($this->gambar, 'events/') ? $this->gambar : 'events/'.$this->gambar;
 
-        return asset('images/'.$path);
+        return asset($path);
     }
 
     /** Whether the event date is still in the future. */

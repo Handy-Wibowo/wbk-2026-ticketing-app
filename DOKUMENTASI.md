@@ -140,10 +140,12 @@ Modul ini membantu setup Laravel project dari awal sampai siap development.
 ### 1. Install Laravel
 
 ```bash
-composer create-project laravel/laravel ticketing_app
+composer create-project laravel/laravel:12.* ticketing_app
 ```
 
 Proyek yang digunakan: Laravel 12, PHP 8.4, database MySQL `ticketing_app`.
+
+> **Tambahan:** `:12.*` mengunci versi ke Laravel 12, supaya hasilnya sama dengan modul ini walaupun PHP di laptop versi 8.3 atau lebih baru.
 
 ### 2. Konfigurasi Database
 
@@ -158,13 +160,15 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
+> Di Laravel 12, `DB_CONNECTION` masih berisi `sqlite` dan baris `DB_HOST` sampai `DB_PASSWORD` masih diawali tanda `#` (komentar). Ubah `sqlite` menjadi `mysql` dan hapus tanda `#` di depan baris-baris DB tersebut.
+
 ### 3. Migrate Database
 
 ```bash
 php artisan migrate
 ```
 
-Laravel akan membuat database `ticketing_app` (jika belum ada) dan menjalankan migration.
+Laravel akan membuat database `ticketing_app` (jika belum ada) dan menjalankan migration. Jika muncul konfirmasi pembuatan database, ketik `yes` lalu enter.
 
 ### 4. Jalankan Server
 
@@ -179,10 +183,10 @@ Buka browser ke http://localhost:8000.
 Ditambahkan aset placeholder agar halaman tidak menampilkan gambar rusak (file asli dari Notion membutuhkan login):
 
 - `public/assets/images/logo_bengkod.svg` — logo aplikasi
-- `public/images/events/konser_rock.jpg` — gambar event 1
-- `public/images/events/pameran_seni.jpg` — gambar event 2
-- `public/images/events/festival_makanan.jpg` — gambar event 3
-- `public/images/konser.jpeg` — fallback gambar
+- `public/events/konser_rock.jpg` — gambar event 1
+- `public/events/pameran_seni.jpg` — gambar event 2
+- `public/events/festival_makanan.jpg` — gambar event 3
+- `public/images/konser.jpeg` — fallback gambar (salinan `konser_rock.jpg`)
 
 **Verifikasi:** `php artisan migrate` sukses; server melayani `GET /` (200); aset mengembalikan 200.
 
@@ -191,6 +195,8 @@ Ditambahkan aset placeholder agar halaman tidak menampilkan gambar rusak (file a
 ## Module 2: Migration dan Model
 
 Dokumentasi lengkap semua Migration dan Model yang digunakan dalam aplikasi ticketing.
+
+> **Catatan urutan perintah:** Buat model + migration satu per satu, tunggu setiap perintah selesai — jangan menempel kelima perintah sekaligus. Nama file migration diawali waktu pembuatan (sampai detik) dan Laravel menjalankan migration sesuai urutan nama file. Jika `create_detail_orders_table` dibuat pada detik yang sama dengan `create_orders_table`, migration bisa gagal dengan error `errno: 150 "Foreign key constraint is incorrectly formed"`. Pastikan `..._create_orders_table.php` berada di atas `..._create_detail_orders_table.php` dengan timestamp lebih kecil; jika terlanjur error, perbaiki nama file lalu jalankan `php artisan migrate:fresh`.
 
 ### 1. Konsep Model dan Migration
 
@@ -256,9 +262,11 @@ Tabel `users` dimodifikasi dengan menambahkan kolom `no_hp` (nullable) dan `role
 php artisan migrate
 ```
 
-Laravel menjalankan seluruh file Migration berdasarkan urutan timestamp pada nama file.
+Laravel menjalankan seluruh file Migration berdasarkan urutan timestamp pada nama file. Karena migration bawaan sudah dijalankan di Module 1, perintah `php artisan migrate` di langkah ini bisa menampilkan `INFO Nothing to migrate`; tabel aplikasi baru dibuat di bagian Menjalankan Migration.
 
 ### 7. Reset Migration
+
+> **Wajib dijalankan.** Migration tabel `users` sudah diubah (kolom `no_hp` dan `role`), padahal tabel `users` sudah dibuat di Module 1, sehingga `php artisan migrate` biasa tidak menambahkan kolom tersebut. Tanpa `migrate:fresh`, `UserSeeder` di Module 3 akan gagal karena kolom `role` belum ada.
 
 ```bash
 php artisan migrate:fresh
@@ -322,6 +330,8 @@ atau reset penuh:
 ```bash
 php artisan migrate:fresh --seed
 ```
+
+> **Pilih salah satu cara saja.** Jika Cara 1 (seeder satu per satu) sudah dijalankan lalu Cara 2 (`db:seed` semua) dijalankan juga, data akan dobel dan muncul error `Duplicate entry 'Konser' for key 'kategoris_nama_unique'`. Jika terlanjur, kosongkan lalu isi ulang database dengan `php artisan migrate:fresh --seed`.
 
 **Verifikasi:** 2 users, 3 kategori, 3 events, 4 tiket, 2 order + 2 detail order tersimpan di database.
 
@@ -397,6 +407,27 @@ File: `resources/views/components/layouts/admin.blade.php`
 - `@include('components.admin.sidebar')` memanggil komponen sidebar ke dalam layout admin.
 - Menyediakan `@stack('scripts')` untuk script tambahan.
 
+### Menyiapkan Aset Gambar
+
+- Logo aplikasi: buat folder `public/assets/images`, lalu letakkan `logo_bengkod.svg` di dalamnya.
+- Gambar event contoh (dari `EventSeeder`): simpan `konser_rock.jpg`, `pameran_seni.jpg`, dan `festival_makanan.jpg` ke folder `public/events`.
+- Salin `konser_rock.jpg` ke `public/images` dengan nama `konser.jpeg` sebagai gambar default.
+
+Susunan folder `public`:
+
+```text
+public/
+├── assets/images/logo_bengkod.svg
+├── events/
+│   ├── konser_rock.jpg
+│   ├── pameran_seni.jpg
+│   └── festival_makanan.jpg
+└── images/
+    └── konser.jpeg
+```
+
+Folder `public` digunakan untuk aset statis, artinya file di dalamnya bisa langsung diakses oleh browser tanpa melalui proses backend Laravel.
+
 ### Membuat Sidebar Admin
 
 File: `resources/views/components/admin/sidebar.blade.php`
@@ -443,6 +474,8 @@ Edit `routes/web.php`:
 use App\Http\Controllers\Admin\DashboardController;
 
 Route::middleware('auth')->group(function () {
+    // ... route profile bawaan Breeze ...
+
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     });
@@ -453,7 +486,9 @@ Penjelasan:
 
 - Route hanya bisa diakses oleh user yang sudah login
 - Dashboard dapat diakses melalui URL `/admin`
-- Pada Module 7, group route ini diganti menggunakan middleware `admin` (`Route::middleware('admin')->prefix('admin')->name('admin.')`)
+- Route admin diberi nama dengan awalan `admin.` (`->name('admin.')`), karena sidebar memanggil `route('admin.dashboard')`
+- Route `/dashboard` bawaan Breeze jangan dihapus, karena masih dipakai halaman login, register, dan profile
+- Pada Module 7, group route ini ditambahkan middleware `admin` (`Route::middleware('admin')->prefix('admin')->name('admin.')`)
 
 ### Buat View Dashboard
 
@@ -536,8 +571,10 @@ Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
 
 Penjelasan:
 
-- `middleware('admin')` → melindungi route dengan AdminMiddleware
+- `middleware('admin')` → melindungi route dengan AdminMiddleware. Route lama sudah memakai `name('admin.')` sejak Module 6; yang ditambahkan di sini hanya `middleware('admin')`
 - `prefix('admin')` → semua URL diawali `/admin`
+- Route tetap berada di dalam group middleware `auth`, dan route `/dashboard` bawaan Breeze tetap ada supaya Register, Profile, dan tombol Dashboard tidak error
+- Alias middleware `admin` didaftarkan di `bootstrap/app.php`
 - `name('admin.')` → semua nama route diawali `admin.`
 
 ### Mengarahkan Login sesuai Role
@@ -681,7 +718,7 @@ Validasi `store`:
 'gambar' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
 ```
 
-Upload gambar disimpan ke `public/images/events` dengan nama `time().'.'.$extension`, dan `user_id` diisi dari user yang sedang login.
+Upload gambar disimpan ke `public/events` dengan nama `time().'.'.$extension`, dan path lengkapnya (`events/namafile`) disimpan ke kolom `gambar` — sama seperti data contoh di `EventSeeder` (`events/konser_rock.jpg`). Dengan begitu semua halaman cukup menampilkan gambar dengan `asset($event->gambar)`. `user_id` diisi dari user yang sedang login.
 
 ### Storage Link
 
@@ -691,7 +728,7 @@ Perintah:
 php artisan storage:link
 ```
 
-Membuat symbolic link antara `storage/app/public` dengan `public/storage`. Pada implementasi ini gambar event disimpan langsung di `public/images/events` (dan pembacaan gambar di view mendukung format nama file maupun path `events/...`).
+Membuat symbolic link antara `storage/app/public` dengan `public/storage`. Pada implementasi ini gambar event disimpan langsung di `public/events` dan dibaca via helper `Event::imageUrl()` → `asset('events/...')`.
 
 ### Membuat View
 
@@ -899,13 +936,13 @@ Halaman homepage **BengTix** adalah halaman utama yang dapat diakses oleh user t
 
 ### Menyiapkan Aset Gambar
 
-Logo aplikasi disimpan di folder:
+Aset gambar sudah disiapkan di Module 5:
 
-```text
-public/assets/images/logo_bengkod.svg
-```
+- logo `public/assets/images/logo_bengkod.svg`
+- gambar event contoh di `public/events/`
+- gambar default `public/images/konser.jpeg`
 
-Folder `public` berisi aset statis yang dapat langsung diakses browser tanpa melalui backend Laravel.
+Cukup pastikan file-file tersebut sudah ada. Komponen `event-card` menampilkan gambar dengan `asset($image)` (dan fallback `asset('images/konser.jpeg')` jika kosong).
 
 ### Menyiapkan Layout App
 
@@ -1056,11 +1093,16 @@ Penjelasan controller:
 
 Edit `routes/web.php`, tambahkan route untuk detail event:
 
+Ada dua class bernama `EventController` (Admin dan User), jadi keduanya diberi nama alias. Ganti baris `use App\Http\Controllers\Admin\EventController;` yang lama dengan dua baris alias di bawah, lalu ubah route resource event di grup admin menjadi `Route::resource('events', AdminEventController::class);`.
+
 ```php
+use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\User\EventController as UserEventController;
 
 Route::get('/events/{event}', [UserEventController::class, 'show'])->name('events.show');
 ```
+
+Gambar event ditampilkan dengan `asset($event->gambar)`, karena kolom `gambar` sudah berisi path lengkap (misalnya `events/konser_rock.jpg`).
 
 ### Buat View Detail Event
 
@@ -1172,7 +1214,7 @@ File di folder `resources/views/orders/`:
 
 ### Ubah Detail Event (Checkout AJAX)
 
-Tambahkan script fetch pada `resources/views/events/show.blade.php` (di dalam closure script tiket agar bisa mengakses data `tickets`):
+Tambahkan script fetch pada `resources/views/events/show.blade.php`. Tempel kode di dalam `<script>` yang sudah ada (dari Module 13), tepat sebelum baris `// init`. Jangan membuat `<script>` baru, karena kode ini memakai variabel `tickets` yang ada di dalam script tersebut.
 
 ```javascript
 document.getElementById('confirmCheckout').addEventListener('click', async () => {
@@ -1349,12 +1391,13 @@ Tipe pembayaran awal (tabel `tipe_pembayarans`): `Transfer Bank`, `E-Wallet`, `C
 - **Redesign Auth & Admin** — seluruh halaman autentikasi Breeze (login, register, lupa/reset password, konfirmasi password, verifikasi email) memakai layout split baru `resources/views/layouts/guest.blade.php` (form + panel visual event; tombol lihat password & isi akun demo di login). Panel admin memakai shell baru `resources/css/admin.css` + `resources/js/admin.js` (sidebar navy, topbar sticky, drawer mobile via checkbox, stat card dashboard + 5 transaksi terbaru, tabel CRUD dengan modal `<dialog>`, toast kanan-bawah, form event dengan preview gambar). Semua nama field, ID modal, route, dan method controller Notion tidak berubah.
 - **DashboardController** — ditambah `$totalTickets` dan `$recentOrders` (5 order terbaru) untuk kartu stat dan tabel transaksi terbaru; `Admin\EventController@index` memakai eager loading `kategori` + `tikets`.
 - **Homepage query tambahan** — `HomeController@index` mendukung `?search=` (judul/lokasi), `?sort=terdekat|termurah`, data `$featured` untuk hero, dan `$stats` (event/kategori/tiket/transaksi).
-- **Gambar event** — helper `Event::imageUrl()` dipakai di view pembeli; placeholder artwork event diganti dengan gambar abstrak baru di `public/images/events/`.
+- **Gambar event** — helper `Event::imageUrl()` dipakai di view pembeli & admin; file gambar event berada di `public/events/` (gambar default `public/images/konser.jpeg`).
+- **Update Notion (2026-12-24)** — Notion di-update: path gambar event diseragamkan ke `public/events/{file}` + kolom `gambar` berisi `events/{file}` + view memanggil `asset($event->gambar)` (Module 5, 9, 12, 13); catatan Module 1 (`laravel:12.*`, `.env` default sqlite), Module 2 (urutan timestamp migration & `migrate:fresh` wajib), Module 3 (jangan jalankan dua cara seeding), import model di Module 8–10, dan penempatan script checkout Module 14. Repo disesuaikan ke ketentuan baru tersebut.
 
 Penyesuaian kecil terhadap spesifikasi Notion agar aplikasi berjalan konsisten:
 
-- **Path gambar event** — Notion menyebut campuran `public/images/events`, `images/events/{file}`, dan `storage/{file}`. Implementasi menyeragamkan upload ke `public/images/events/{timestamp}.{ext}` (seeder menyimpan nama `events/{file}`) dan view membaca via helper `asset('images/' . (str_starts_with($gambar, 'events/') ? $gambar : 'events/' . $gambar))`.
-- **Nama route kategori** — prose Notion menyebut view `pages/admin/category/index.blade.php` dan redirect `categories.index`; implementasi mengikuti code block Notion/controller: `resources/views/admin/category/index.blade.php` dengan route `admin.categories.*`.
+- **Path gambar event** — mengikuti update Notion: upload disimpan ke `public/events/{timestamp}.{ext}` dan kolom `gambar` menyimpan `events/{ext}`; `Event::imageUrl()` tetap menormalkan nilai lama tanpa prefix `events/` sehingga data lama aman.
+- **Nama route kategori** — implementasi mengikuti code block Notion/controller: `resources/views/admin/category/index.blade.php` dengan route `admin.categories.*`.
 - **Validasi kategori** — ditambahkan rule `unique:kategoris,nama` (create) dan `unique:kategoris,nama,{id}` (update) karena kolom `nama` memiliki constraint unique; tanpa ini duplikat menghasilkan error database.
 - **Route order** — semua route `/orders` berada di dalam middleware `auth` (Notion menuliskan route tanpa middleware, padahal `OrderController@store` memakai `Auth::user()`).
 - **Script checkout** — handler `confirmCheckout` diletakkan satu closure dengan script tiket agar variabel `tickets` dapat diakses; `checkoutButton` null-safe untuk guest yang tidak memiliki tombol Checkout; pesan error `Konfirmasi (placeholder)` mengikuti teks pada code block Notion.

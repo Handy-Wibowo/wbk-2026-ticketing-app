@@ -9,11 +9,10 @@
         : 'Tanggal tidak tersedia';
 
     // Safe image URL: use external URL if provided, otherwise use asset path
-    $imagePath = str_starts_with($image ?? '', 'events/') ? $image : 'events/' . $image;
     $imageUrl = $image
         ? (filter_var($image, FILTER_VALIDATE_URL)
             ? $image
-            : asset('images/' . $imagePath))
+            : asset($image))
         : asset('images/konser.jpeg');
 @endphp
 

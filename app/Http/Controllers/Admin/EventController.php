@@ -35,8 +35,8 @@ class EventController extends Controller
         // Handle file upload
         if ($request->hasFile('gambar')) {
             $imageName = time().'.'.$request->gambar->extension();
-            $request->gambar->move(public_path('images/events'), $imageName);
-            $validatedData['gambar'] = $imageName;
+            $request->gambar->move(public_path('events'), $imageName);
+            $validatedData['gambar'] = 'events/' . $imageName;
         }
 
         $validatedData['user_id'] = auth()->user()->id ?? null;
@@ -79,8 +79,8 @@ class EventController extends Controller
             // Handle file upload
             if ($request->hasFile('gambar')) {
                 $imageName = time().'.'.$request->gambar->extension();
-                $request->gambar->move(public_path('images/events'), $imageName);
-                $validatedData['gambar'] = $imageName;
+                $request->gambar->move(public_path('events'), $imageName);
+                $validatedData['gambar'] = 'events/' . $imageName;
             }
 
             $event->update($validatedData);
