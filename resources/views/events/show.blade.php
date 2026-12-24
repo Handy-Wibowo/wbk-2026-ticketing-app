@@ -12,7 +12,7 @@
             <div class="bt-detail-grid">
                 {{-- Left / Main --}}
                 <div class="bt-detail-main">
-                    <article class="bt-panel" data-reveal>
+                    <article class="card bt-panel" data-reveal>
                         <div class="bt-event-hero__media">
                             <img src="{{ $event->imageUrl() }}" alt="{{ $event->judul }}">
                         </div>
@@ -40,7 +40,7 @@
                         </div>
                     </article>
 
-                    <section class="bt-panel" aria-labelledby="tickets-title" data-reveal style="--i: 1">
+                    <section class="card bt-panel" aria-labelledby="tickets-title" data-reveal style="--i: 1">
                         <div class="bt-tickets__head">
                             <h2 id="tickets-title" class="bt-tickets__title">Pilih Tiket</h2>
                             <p class="bt-tickets__sub">Tentukan jumlah tiket yang ingin dipesan. Stok otomatis berkurang setelah checkout.</p>
@@ -111,13 +111,13 @@
                     </div>
 
                     @auth
-                        <button id="checkoutButton" type="button" class="bt-btn bt-btn--accent bt-btn--block"
+                        <button id="checkoutButton" type="button" class="btn bt-btn bt-btn--accent bt-btn--block"
                             onclick="openCheckout()" disabled>
                             <span class="bt-btn__label">Checkout</span>
                             <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
                         </button>
                     @else
-                        <a href="{{ route('login') }}" class="bt-btn bt-btn--accent bt-btn--block">
+                        <a href="{{ route('login') }}" class="btn bt-btn bt-btn--accent bt-btn--block">
                             <span class="bt-btn__label">Login untuk Checkout</span>
                             <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
                         </a>
@@ -127,8 +127,8 @@
         </div>
 
         {{-- Checkout Modal --}}
-        <dialog id="checkout_modal" class="bt-modal">
-            <form method="dialog" class="bt-modal__box">
+        <dialog id="checkout_modal" class="modal bt-modal">
+            <form method="dialog" class="modal-box bt-modal__box">
                 <h2 class="bt-modal__title">Konfirmasi Pembelian</h2>
 
                 <div id="modalItems" class="bt-modal__items">
@@ -158,9 +158,9 @@
                     <strong id="modalTotal">Rp 0</strong>
                 </div>
 
-                <div class="bt-modal__actions">
-                    <button class="bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="submit">Tutup</button>
-                    <button class="bt-btn bt-btn--accent bt-btn--sm bt-btn--solo" type="button" id="confirmCheckout">Konfirmasi</button>
+                <div class="modal-action bt-modal__actions">
+                    <button class="btn bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="submit">Tutup</button>
+                    <button class="btn bt-btn bt-btn--accent bt-btn--sm bt-btn--solo" type="button" id="confirmCheckout">Konfirmasi</button>
                 </div>
             </form>
         </dialog>

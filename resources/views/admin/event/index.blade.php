@@ -7,14 +7,14 @@
                 <p class="adm-sub">Kelola event yang tampil di homepage — tambah, edit, lihat detail, dan atur tiketnya.</p>
             </div>
             <div class="adm-head__actions">
-                <a href="{{ route('admin.events.create') }}" class="adm-btn adm-btn--accent">
+                <a href="{{ route('admin.events.create') }}" class="btn adm-btn adm-btn--accent">
                     <x-user.icon name="plus" />
                     <span>Tambah Event</span>
                 </a>
             </div>
         </div>
 
-        <section class="adm-panel" aria-label="Daftar event">
+        <section class="card adm-panel" aria-label="Daftar event">
             <div class="adm-panel__head">
                 <div>
                     <h2 class="adm-panel__title">Daftar Event</h2>
@@ -24,7 +24,7 @@
             </div>
 
             <div class="adm-table-wrap">
-                <table class="adm-table">
+                <table class="table adm-table">
                     <thead>
                         <tr>
                             <th class="adm-table__num">No</th>
@@ -55,15 +55,15 @@
                                 <td class="adm-table__muted">{{ $event->lokasi }}</td>
                                 <td>
                                     <div class="adm-table__actions">
-                                        <a href="{{ route('admin.events.show', $event->id) }}" class="adm-btn adm-btn--ghost adm-btn--sm">
+                                        <a href="{{ route('admin.events.show', $event->id) }}" class="btn adm-btn adm-btn--ghost adm-btn--sm">
                                             <x-user.icon name="eye" />
                                             <span>Detail</span>
                                         </a>
-                                        <a href="{{ route('admin.events.edit', $event->id) }}" class="adm-btn adm-btn--accent adm-btn--sm">
+                                        <a href="{{ route('admin.events.edit', $event->id) }}" class="btn adm-btn adm-btn--accent adm-btn--sm">
                                             <x-user.icon name="edit" />
                                             <span>Edit</span>
                                         </a>
-                                        <button class="adm-btn adm-btn--danger adm-btn--sm" type="button"
+                                        <button class="btn adm-btn adm-btn--danger adm-btn--sm" type="button"
                                             onclick="openDeleteModal(this)" data-id="{{ $event->id }}">
                                             <x-user.icon name="trash" />
                                             <span>Hapus</span>
@@ -83,8 +83,8 @@
     </div>
 
     <!-- Delete Modal -->
-    <dialog id="delete_modal" class="bt-modal">
-        <form method="POST" class="bt-modal__box">
+    <dialog id="delete_modal" class="modal bt-modal">
+        <form method="POST" class="modal-box bt-modal__box">
             @csrf
             @method('DELETE')
 
@@ -92,9 +92,9 @@
 
             <h3 class="bt-modal__title">Hapus Event</h3>
             <p class="bt-modal__text">Apakah Anda yakin ingin menghapus event ini? Tiket dan transaksi terkait juga akan terhapus.</p>
-            <div class="bt-modal__actions">
-                <button class="bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="delete_modal.close()">Batal</button>
-                <button class="adm-btn adm-btn--danger" type="submit">Hapus</button>
+            <div class="modal-action bt-modal__actions">
+                <button class="btn bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="delete_modal.close()">Batal</button>
+                <button class="btn adm-btn adm-btn--danger" type="submit">Hapus</button>
             </div>
         </form>
     </dialog>

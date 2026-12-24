@@ -17,7 +17,7 @@
 @endphp
 
 <article class="bt-event-card" data-reveal style="--i: {{ $i }}">
-    <a href="{{ $href }}" class="bt-event-card__link">
+    <a href="{{ $href }}" class="card bt-event-card__link">
         <div class="bt-event-card__media">
             <img src="{{ $imageUrl }}" alt="{{ $title }}" loading="lazy">
             @if ($category)
@@ -28,8 +28,8 @@
             @endif
         </div>
 
-        <div class="bt-event-card__body">
-            <h3 class="bt-event-card__title">{{ $title }}</h3>
+        <div class="card-body bt-event-card__body">
+            <h3 class="card-title bt-event-card__title">{{ $title }}</h3>
 
             <div class="bt-event-card__meta">
                 <span>

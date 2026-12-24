@@ -4,16 +4,16 @@
             <div>
                 <p class="bt-footer__cta">Siap amankan kursi buat momen berikutnya?</p>
                 <div class="bt-footer__actions">
-                    <a href="{{ route('home') }}#events" class="bt-btn">
+                    <a href="{{ route('home') }}#events" class="btn bt-btn">
                         <span class="bt-btn__label">Jelajahi Event</span>
                         <span class="bt-btn__disc" aria-hidden="true">
                             <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
                         </span>
                     </a>
                     @auth
-                        <a href="{{ route('orders.index') }}" class="bt-btn bt-btn--ghost">Riwayat Pembelian</a>
+                        <a href="{{ route('orders.index') }}" class="btn bt-btn bt-btn--ghost">Riwayat Pembelian</a>
                     @else
-                        <a href="{{ route('register') }}" class="bt-btn bt-btn--ghost">Buat Akun</a>
+                        <a href="{{ route('register') }}" class="btn bt-btn bt-btn--ghost">Buat Akun</a>
                     @endauth
                 </div>
             </div>

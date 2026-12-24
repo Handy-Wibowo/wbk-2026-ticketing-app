@@ -7,7 +7,7 @@
                     <h1 class="bt-page__title">Riwayat Pembelian</h1>
                     <p class="bt-page__sub">Semua tiket yang pernah kamu pesan tercatat di sini.</p>
                 </div>
-                <a href="{{ route('home') }}#events" class="bt-btn bt-btn--sm">
+                <a href="{{ route('home') }}#events" class="btn bt-btn bt-btn--sm">
                     <span class="bt-btn__label">Cari Event Lain</span>
                     <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
                 </a>
@@ -18,7 +18,7 @@
                     <span class="bt-empty__icon"><x-user.icon name="ticket" /></span>
                     <h3>Belum ada pesanan</h3>
                     <p>Anda belum memiliki pesanan. Pilih event favoritmu dan checkout tiket pertamamu.</p>
-                    <a href="{{ route('home') }}#events" class="bt-btn">
+                    <a href="{{ route('home') }}#events" class="btn bt-btn">
                         <span class="bt-btn__label">Jelajahi Event</span>
                         <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
                     </a>
@@ -26,7 +26,7 @@
             @else
                 <div class="bt-order-list">
                     @foreach ($orders as $order)
-                        <article class="bt-order-card" data-reveal style="--i: {{ $loop->index % 6 }}">
+                        <article class="card bt-order-card" data-reveal style="--i: {{ $loop->index % 6 }}">
                             <div class="bt-order-card__media">
                                 <img src="{{ $order->event?->imageUrl() ?? asset('images/konser.jpeg') }}"
                                     alt="{{ $order->event?->judul ?? 'Event' }}" loading="lazy">
@@ -49,7 +49,7 @@
 
                                 <div class="bt-order-card__right">
                                     <span class="bt-order-card__total">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</span>
-                                    <a href="{{ route('orders.show', $order) }}" class="bt-btn bt-btn--sm">
+                                    <a href="{{ route('orders.show', $order) }}" class="btn bt-btn bt-btn--sm">
                                         <span class="bt-btn__label">Lihat Detail</span>
                                         <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
                                     </a>

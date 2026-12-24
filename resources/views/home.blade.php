@@ -30,14 +30,14 @@
                     </p>
 
                     <div class="bt-hero__actions">
-                        <a href="#events" class="bt-btn">
+                        <a href="#events" class="btn bt-btn">
                             <span class="bt-btn__label">Jelajahi Event</span>
                             <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
                         </a>
                         @auth
-                            <a href="{{ route('orders.index') }}" class="bt-btn bt-btn--ghost">Riwayat Pembelian</a>
+                            <a href="{{ route('orders.index') }}" class="btn bt-btn bt-btn--ghost">Riwayat Pembelian</a>
                         @else
-                            <a href="{{ route('login') }}" class="bt-btn bt-btn--ghost">Masuk</a>
+                            <a href="{{ route('login') }}" class="btn bt-btn bt-btn--ghost">Masuk</a>
                         @endauth
                     </div>
 
@@ -148,7 +148,7 @@
                     <span class="bt-empty__icon"><x-user.icon name="ticket" /></span>
                     <h3>Event tidak ditemukan</h3>
                     <p>Coba kata kunci lain, pilih kategori berbeda, atau lihat semua event yang tersedia.</p>
-                    <a href="{{ route('home') }}#events" class="bt-btn">
+                    <a href="{{ route('home') }}#events" class="btn bt-btn">
                         <span class="bt-btn__label">Lihat Semua Event</span>
                         <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
                     </a>

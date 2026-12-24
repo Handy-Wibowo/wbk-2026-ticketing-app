@@ -41,7 +41,7 @@
         </label>
 
         <div class="bt-form__actions">
-            <button type="submit" class="bt-btn bt-btn--accent bt-btn--block">
+            <button type="submit" class="btn bt-btn bt-btn--accent bt-btn--block">
                 <span class="bt-btn__label">Masuk</span>
                 <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
             </button>

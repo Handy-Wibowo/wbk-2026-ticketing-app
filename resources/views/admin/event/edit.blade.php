@@ -7,18 +7,18 @@
                 <p class="adm-sub">Perbarui informasi event. Biarkan gambar kosong jika tidak ingin mengganti gambar.</p>
             </div>
             <div class="adm-head__actions">
-                <a href="{{ route('admin.events.show', $event->id) }}" class="adm-btn adm-btn--ghost">
+                <a href="{{ route('admin.events.show', $event->id) }}" class="btn adm-btn adm-btn--ghost">
                     <x-user.icon name="eye" />
                     <span>Detail</span>
                 </a>
-                <a href="{{ route('admin.events.index') }}" class="adm-btn adm-btn--ghost">
+                <a href="{{ route('admin.events.index') }}" class="btn adm-btn adm-btn--ghost">
                     <x-user.icon name="left" />
                     <span>Kembali</span>
                 </a>
             </div>
         </div>
 
-        <div class="adm-form-card">
+        <div class="card adm-form-card">
             <form id="eventForm" class="adm-form" method="post"
                 action="{{ route('admin.events.update', $event->id) }}" enctype="multipart/form-data">
                 @csrf
@@ -93,8 +93,8 @@
 
                 <!-- Tombol Submit -->
                 <div class="adm-form-actions">
-                    <button type="reset" class="bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo">Reset</button>
-                    <button type="submit" class="bt-btn bt-btn--accent bt-btn--sm bt-btn--solo">
+                    <button type="reset" class="btn bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo">Reset</button>
+                    <button type="submit" class="btn bt-btn bt-btn--accent bt-btn--sm bt-btn--solo">
                         <span class="bt-btn__label">Simpan Event</span>
                         <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
                     </button>

@@ -7,7 +7,7 @@
                 <p class="adm-sub">Order #{{ $order->id }} • {{ $order->order_date->format('d M Y H:i') }}</p>
             </div>
             <div class="adm-head__actions">
-                <a href="{{ route('admin.histories.index') }}" class="adm-btn adm-btn--ghost">
+                <a href="{{ route('admin.histories.index') }}" class="btn adm-btn adm-btn--ghost">
                     <x-user.icon name="left" />
                     <span>Kembali ke Riwayat</span>
                 </a>
@@ -15,7 +15,7 @@
         </div>
 
         <div class="adm-order-grid">
-            <section class="adm-order-card" aria-label="Info event">
+            <section class="card adm-order-card" aria-label="Info event">
                 <div class="adm-order-card__media">
                     <img src="{{ $order->event?->imageUrl() ?? asset('images/konser.jpeg') }}"
                         alt="{{ $order->event?->judul ?? 'Event' }}">
@@ -71,7 +71,7 @@
 
                 <div class="bt-summary__divider"></div>
 
-                <a href="{{ route('admin.histories.index') }}" class="bt-btn bt-btn--block">
+                <a href="{{ route('admin.histories.index') }}" class="btn bt-btn bt-btn--block">
                     <span class="bt-btn__label">Kembali ke Riwayat</span>
                     <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
                 </a>

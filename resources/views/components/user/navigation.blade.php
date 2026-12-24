@@ -2,7 +2,7 @@
     $searchTerm = request('search', '');
 @endphp
 
-<header id="bt-nav" class="bt-nav">
+<header id="bt-nav" class="bt-nav navbar">
     <div class="bt-nav__start">
         <a href="{{ route('home') }}" class="bt-nav__logo" aria-label="BengTix — Beranda">
             <img src="{{ asset('assets/images/logo_bengkod.svg') }}" alt="BengTix">
@@ -30,7 +30,7 @@
 
     <div class="bt-nav__end">
         @guest
-            <a href="{{ route('login') }}" class="bt-btn bt-btn--sm" aria-label="Masuk ke akun">
+            <a href="{{ route('login') }}" class="btn bt-btn bt-btn--sm" aria-label="Masuk ke akun">
                 <span class="bt-btn__label">Login</span>
                 <span class="bt-btn__disc" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
@@ -93,8 +93,8 @@
 
     @guest
         <div class="bt-mobile__auth">
-            <a href="{{ route('login') }}" class="bt-btn bt-btn--solo">Login</a>
-            <a href="{{ route('register') }}" class="bt-btn bt-btn--solo bt-btn--ghost">Register</a>
+            <a href="{{ route('login') }}" class="btn bt-btn bt-btn--solo">Login</a>
+            <a href="{{ route('register') }}" class="btn bt-btn bt-btn--solo bt-btn--ghost">Register</a>
         </div>
     @endguest
 
@@ -102,11 +102,11 @@
         <div class="bt-mobile__user">
             <p>Masuk sebagai <strong>{{ Auth::user()->name }}</strong></p>
             @if (Auth::user()->role === 'admin')
-                <a href="{{ route('admin.dashboard') }}" class="bt-btn bt-btn--solo">Dashboard Admin</a>
+                <a href="{{ route('admin.dashboard') }}" class="btn bt-btn bt-btn--solo">Dashboard Admin</a>
             @endif
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="bt-btn bt-btn--solo bt-btn--ghost" style="width:100%">Logout</button>
+                <button type="submit" class="btn bt-btn bt-btn--solo bt-btn--ghost" style="width:100%">Logout</button>
             </form>
         </div>
     @endauth

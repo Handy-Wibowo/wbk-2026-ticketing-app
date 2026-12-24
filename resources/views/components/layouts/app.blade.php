@@ -13,7 +13,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=National+Park:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
         <!-- Assets -->
-        @vite(['resources/css/site.css', 'resources/js/site.js'])
+        @vite(['resources/css/daisy.css', 'resources/css/site.css', 'resources/js/site.js'])
     </head>
     <body class="bt-body">
         <a class="bt-sr-only" href="#main">Lewati ke konten</a>

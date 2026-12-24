@@ -1,0 +1,62 @@
+/* ==========================================================================
+   BengTix — DaisyUI 5 layer (Tailwind CSS 4 via Vite)
+   Custom daisyUI theme mapped to the existing site.css / admin.css tokens.
+   The existing bt-* and adm-* component styles stay unlayered, so they keep
+   precedence over daisyUI component defaults wherever both define a value.
+   ========================================================================== */
+
+@layer theme, base, components, utilities;
+
+/* Theme + utilities only — skip Tailwind preflight so the existing custom
+   design system keeps its own base reset from site.css. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@plugin "daisyui" {
+    themes: bengtix --default;
+    logs: false;
+}
+
+@plugin "daisyui/theme" {
+    name: "bengtix";
+    default: true;
+    prefersdark: false;
+    color-scheme: light;
+
+    --color-base-100: #ffffff;
+    --color-base-200: #ecf1f5;
+    --color-base-300: #ddebf6;
+    --color-base-content: #06132e;
+
+    --color-primary: #2b3bff;
+    --color-primary-content: #ffffff;
+    --color-secondary: #b4ddf8;
+    --color-secondary-content: #06132e;
+    --color-accent: #2b3bff;
+    --color-accent-content: #ffffff;
+    --color-neutral: #06132e;
+    --color-neutral-content: #ffffff;
+
+    --color-info: #2b3bff;
+    --color-info-content: #ffffff;
+    --color-success: #15803d;
+    --color-success-content: #ffffff;
+    --color-warning: #b45309;
+    --color-warning-content: #ffffff;
+    --color-error: #d92d20;
+    --color-error-content: #ffffff;
+
+    --radius-selector: 999px;
+    --radius-field: 999px;
+    --radius-box: 22px;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@theme {
+    --font-sans: "Golos Text", "Segoe UI", Arial, Helvetica, sans-serif;
+    --font-display: "National Park", "Arial Black", Impact, sans-serif;
+}

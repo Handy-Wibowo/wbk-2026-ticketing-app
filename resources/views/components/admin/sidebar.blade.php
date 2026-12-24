@@ -1,9 +1,9 @@
-<aside id="adm-sidebar" class="adm-sidebar" aria-label="Navigasi admin">
+<aside id="adm-sidebar" class="drawer-side adm-sidebar" aria-label="Navigasi admin">
     <a href="{{ route('admin.dashboard') }}" class="adm-sidebar__logo" aria-label="BengTix Admin">
         <img src="{{ asset('assets/images/logo_bengkod.svg') }}" alt="BengTix">
     </a>
 
-    <nav class="adm-nav" aria-label="Menu utama admin">
+    <nav class="menu adm-nav" aria-label="Menu utama admin">
         <span class="adm-nav__label">Menu</span>
 
         <a href="{{ route('admin.dashboard') }}" class="adm-nav__link {{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}"

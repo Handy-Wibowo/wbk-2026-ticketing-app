@@ -7,14 +7,14 @@
                 <p class="adm-sub">Kelola kategori event yang tampil sebagai filter di homepage pembeli.</p>
             </div>
             <div class="adm-head__actions">
-                <button class="adm-btn adm-btn--accent" type="button" onclick="add_modal.showModal()">
+                <button class="btn adm-btn adm-btn--accent" type="button" onclick="add_modal.showModal()">
                     <x-user.icon name="plus" />
                     <span>Tambah Kategori</span>
                 </button>
             </div>
         </div>
 
-        <section class="adm-panel" aria-label="Daftar kategori">
+        <section class="card adm-panel" aria-label="Daftar kategori">
             <div class="adm-panel__head">
                 <div>
                     <h2 class="adm-panel__title">Daftar Kategori</h2>
@@ -24,7 +24,7 @@
             </div>
 
             <div class="adm-table-wrap">
-                <table class="adm-table">
+                <table class="table adm-table">
                     <thead>
                         <tr>
                             <th class="adm-table__num">No</th>
@@ -41,13 +41,13 @@
                                 </td>
                                 <td>
                                     <div class="adm-table__actions">
-                                        <button class="adm-btn adm-btn--ghost adm-btn--sm" type="button"
+                                        <button class="btn adm-btn adm-btn--ghost adm-btn--sm" type="button"
                                             onclick="openEditModal(this)" data-id="{{ $category->id }}"
                                             data-nama="{{ $category->nama }}">
                                             <x-user.icon name="edit" />
                                             <span>Edit</span>
                                         </button>
-                                        <button class="adm-btn adm-btn--danger adm-btn--sm" type="button"
+                                        <button class="btn adm-btn adm-btn--danger adm-btn--sm" type="button"
                                             onclick="openDeleteModal(this)" data-id="{{ $category->id }}">
                                             <x-user.icon name="trash" />
                                             <span>Hapus</span>
@@ -67,24 +67,24 @@
     </div>
 
     <!-- Add Category Modal -->
-    <dialog id="add_modal" class="bt-modal">
-        <form method="POST" action="{{ route('admin.categories.store') }}" class="bt-modal__box">
+    <dialog id="add_modal" class="modal bt-modal">
+        <form method="POST" action="{{ route('admin.categories.store') }}" class="modal-box bt-modal__box">
             @csrf
             <h3 class="bt-modal__title">Tambah Kategori</h3>
             <div class="bt-field">
                 <label class="bt-label" for="add_category_name">Nama Kategori</label>
                 <input id="add_category_name" type="text" placeholder="Masukkan nama kategori" class="bt-input" name="nama" required />
             </div>
-            <div class="bt-modal__actions">
-                <button class="bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="add_modal.close()">Batal</button>
-                <button class="bt-btn bt-btn--accent bt-btn--sm bt-btn--solo" type="submit">Simpan</button>
+            <div class="modal-action bt-modal__actions">
+                <button class="btn bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="add_modal.close()">Batal</button>
+                <button class="btn bt-btn bt-btn--accent bt-btn--sm bt-btn--solo" type="submit">Simpan</button>
             </div>
         </form>
     </dialog>
 
     <!-- Edit Category Modal With Retrieve ID -->
-    <dialog id="edit_modal" class="bt-modal">
-        <form method="POST" class="bt-modal__box">
+    <dialog id="edit_modal" class="modal bt-modal">
+        <form method="POST" class="modal-box bt-modal__box">
             @csrf
             @method('PUT')
 
@@ -96,16 +96,16 @@
                 <input type="text" placeholder="Masukkan nama kategori" class="bt-input" value="Kategori Contoh"
                     id="edit_category_name" name="nama" required />
             </div>
-            <div class="bt-modal__actions">
-                <button class="bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="edit_modal.close()">Batal</button>
-                <button class="bt-btn bt-btn--accent bt-btn--sm bt-btn--solo" type="submit">Simpan</button>
+            <div class="modal-action bt-modal__actions">
+                <button class="btn bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="edit_modal.close()">Batal</button>
+                <button class="btn bt-btn bt-btn--accent bt-btn--sm bt-btn--solo" type="submit">Simpan</button>
             </div>
         </form>
     </dialog>
 
     <!-- Delete Modal -->
-    <dialog id="delete_modal" class="bt-modal">
-        <form method="POST" class="bt-modal__box">
+    <dialog id="delete_modal" class="modal bt-modal">
+        <form method="POST" class="modal-box bt-modal__box">
             @csrf
             @method('DELETE')
 
@@ -113,9 +113,9 @@
 
             <h3 class="bt-modal__title">Hapus Kategori</h3>
             <p class="bt-modal__text">Apakah Anda yakin ingin menghapus kategori ini? Event yang terkait juga akan terhapus.</p>
-            <div class="bt-modal__actions">
-                <button class="bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="delete_modal.close()">Batal</button>
-                <button class="adm-btn adm-btn--danger" type="submit">Hapus</button>
+            <div class="modal-action bt-modal__actions">
+                <button class="btn bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="delete_modal.close()">Batal</button>
+                <button class="btn adm-btn adm-btn--danger" type="submit">Hapus</button>
             </div>
         </form>
     </dialog>

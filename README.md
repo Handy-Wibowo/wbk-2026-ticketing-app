@@ -2,6 +2,8 @@
 
 Simulasi sistem pemesanan tiket event berbasis Laravel 12 (MVC, Breeze auth, role admin/user, CRUD event & tiket, checkout tiket tanpa pembayaran).
 
+Frontend memakai Vite 7 + Tailwind CSS 4 + DaisyUI 5 (tema custom `bengtix` di `resources/css/daisy.css`) dengan design system `resources/css/site.css` & `resources/css/admin.css`.
+
 Dokumentasi lengkap per modul (sesuai halaman Notion WBK 2026 – Ticketing App): [DOKUMENTASI.md](DOKUMENTASI.md)
 
 Kredit desain & inspirasi template: [CREDITS.md](CREDITS.md)

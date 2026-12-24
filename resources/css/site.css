@@ -154,6 +154,7 @@ body.bt-body .bt-sr-only {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    height: auto;
     min-height: 56px;
     padding: 6px 6px 6px 26px;
     border: 0;
@@ -1395,6 +1396,7 @@ body.bt-body .bt-sr-only {
     flex: 1;
     flex-direction: column;
     gap: 10px;
+    font-size: inherit;
     padding: 18px 12px 10px;
 }
 
@@ -2054,6 +2056,8 @@ body.bt-body .bt-sr-only {
 dialog.bt-modal {
     width: calc(100% - 32px);
     max-width: 520px;
+    height: auto;
+    max-height: calc(100vh - 32px);
     margin: auto;
     padding: 0;
     border: 0;
@@ -2063,7 +2067,12 @@ dialog.bt-modal {
     overflow: visible;
 }
 
+dialog.bt-modal:not([open]) {
+    display: none;
+}
+
 dialog.bt-modal::backdrop {
+    display: block;
     background: color-mix(in srgb, var(--bt-ink) 58%, transparent);
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
@@ -2072,7 +2081,12 @@ dialog.bt-modal::backdrop {
 .bt-modal__box {
     display: grid;
     gap: 14px;
+    width: 100%;
+    max-width: none;
+    max-height: none;
     padding: 26px;
+    opacity: 1;
+    scale: 1;
     border-radius: var(--bt-radius-xl);
     background: var(--bt-surface);
     box-shadow: var(--bt-shadow);

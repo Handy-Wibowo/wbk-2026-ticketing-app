@@ -11,19 +11,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=National+Park:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    @vite(['resources/css/site.css', 'resources/css/admin.css', 'resources/js/admin.js'])
+    @vite(['resources/css/daisy.css', 'resources/css/site.css', 'resources/css/admin.css', 'resources/js/admin.js'])
 </head>
 
 <body class="bt-body adm">
-    <input type="checkbox" id="adm-drawer" class="adm-toggle" aria-hidden="true">
+    <input type="checkbox" id="adm-drawer" class="drawer-toggle adm-toggle" aria-hidden="true">
 
-    <div class="adm-shell">
+    <div class="drawer adm-shell">
         @include('components.admin.sidebar')
 
-        <label for="adm-drawer" class="adm-overlay" aria-label="Tutup menu"></label>
+        <label for="adm-drawer" class="drawer-overlay adm-overlay" aria-label="Tutup menu"></label>
 
-        <div class="adm-main">
-            <header class="adm-topbar">
+        <div class="drawer-content adm-main">
+            <header class="navbar adm-topbar">
                 <label for="adm-drawer" class="bt-round adm-burger" aria-label="Buka menu admin">
                     <x-user.icon name="menu" />
                 </label>

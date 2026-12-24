@@ -400,9 +400,12 @@ Setiap halaman admin hanya perlu mengisi konten, tanpa menulis ulang struktur HT
 
 File: `resources/views/components/layouts/admin.blade.php`
 
-- Menggunakan **Tailwind CSS** dan **DaisyUI** melalui CDN:
+- Menggunakan **Tailwind CSS 4** dan **DaisyUI 5** melalui Vite (`@tailwindcss/vite`), bukan CDN:
+  - `resources/css/daisy.css` → `@plugin "daisyui"` + `@plugin "daisyui/theme"` dengan tema custom `bengtix` (warna & radius dipetakan ke token `site.css`)
   - Tailwind CSS → utility-first CSS framework untuk membangun UI secara cepat dan konsisten
-  - DaisyUI → library komponen siap pakai (navbar, sidebar, button, card, alert, dll)
+  - DaisyUI → library komponen siap pakai (navbar, sidebar, button, card, modal, table, dll)
+- Layout memuat `@vite(['resources/css/daisy.css', 'resources/css/site.css', 'resources/css/admin.css', 'resources/js/admin.js'])`
+- Markup admin memakai kelas komponen DaisyUI: `drawer`/`drawer-toggle`/`drawer-side`/`drawer-content`/`drawer-overlay`, `menu`, `navbar`, `btn`, `modal`/`modal-box`/`modal-action`, `table`, `card`
 - `{{ $slot }}` merupakan Blade Component Slot, area tempat konten halaman admin dirender.
 - `@include('components.admin.sidebar')` memanggil komponen sidebar ke dalam layout admin.
 - Menyediakan `@stack('scripts')` untuk script tambahan.
@@ -432,7 +435,7 @@ Folder `public` digunakan untuk aset statis, artinya file di dalamnya bisa langs
 
 File: `resources/views/components/admin/sidebar.blade.php`
 
-- Menggunakan komponen `drawer` DaisyUI.
+- Menggunakan komponen `drawer` DaisyUI (`drawer-side`) dengan navigasi `menu`; buka/tutup drawer mobile memakai checkbox `drawer-toggle` + `drawer-overlay` dan animasi `adm-sidebar` dari `admin.css`.
 - Menampilkan logo dari `public/assets/images/logo_bengkod.svg`.
 - Menu: Dashboard, Manajemen Kategori, Manajemen Event, History Pembelian, dan tombol Logout.
 
@@ -948,9 +951,10 @@ Cukup pastikan file-file tersebut sudah ada. Komponen `event-card` menampilkan g
 
 File: `resources/views/components/layouts/app.blade.php`
 
-- Memuat Tailwind CSS & DaisyUI via CDN
-- Memuat aset Vite (`@vite(['resources/css/app.css', 'resources/js/app.js'])`)
+- Memuat Tailwind CSS 4 & DaisyUI 5 via Vite (`resources/css/daisy.css`) bersama design system `site.css`
+- Memuat aset Vite (`@vite(['resources/css/daisy.css', 'resources/css/site.css', 'resources/js/site.js'])`)
 - Menyertakan `@include('components.user.navigation')`
+- Memakai kelas DaisyUI `navbar` (header), `btn` (tombol), dan `card`/`card-body`/`card-title` (komponen `event-card`)
 - Menyediakan area `$slot` untuk konten halaman
 
 ### Blade Component
@@ -1387,6 +1391,7 @@ Tipe pembayaran awal (tabel `tipe_pembayarans`): `Transfer Bank`, `E-Wallet`, `C
 
 ## Catatan Implementasi
 
+- **DaisyUI 5 via Vite** — Tailwind CSS 4 + DaisyUI 5 dipasang lewat `@tailwindcss/vite` (`vite.config.js`) dengan tema custom `bengtix` di `resources/css/daisy.css` (warna/radius dipetakan ke token `site.css`: base-100 `#ffffff`, base-200 `#ecf1f5`, base-300 `#ddebf6`, base-content `#06132e`, primary `#2b3bff`, radius field pill, radius box 22px). Kelas komponen DaisyUI diadopsi di markup: `btn` (semua tombol `bt-btn`/`adm-btn`), `modal`/`modal-box`/`modal-action` (dialog admin & checkout), `drawer`/`drawer-toggle`/`drawer-side`/`drawer-content`/`drawer-overlay` + `menu` + `navbar` (shell admin), `table` (tabel admin), `card`/`card-body`/`card-title` (event card, panel admin, order card, stat card). Tampilan tetap dikendalikan `site.css`/`admin.css` (unlayered) yang meng-override default DaisyUI. `resources/css/app.css` untuk halaman Breeze memakai `@import "tailwindcss"` + `@plugin "@tailwindcss/forms"`; `postcss.config.js` & `tailwind.config.js` lama dihapus.
 - **Redesign UI (setelah Module 14)** — tampilan pembeli (homepage, detail event, riwayat pembelian) dirombak memakai design system baru di `resources/css/site.css` + `resources/js/site.js` (palet pale-blue/navy/electric-blue, font National Park + Golos Text, kartu & pill rounded, masked text reveal, photo-window reveal, scroll reveal, count-up stat, pulsing dot, mobile overlay menu). Referensi & lisensi dicatat di `CREDITS.md`. Semua route, ID JavaScript checkout, dan alur modul tetap sama.
 - **Redesign Auth & Admin** — seluruh halaman autentikasi Breeze (login, register, lupa/reset password, konfirmasi password, verifikasi email) memakai layout split baru `resources/views/layouts/guest.blade.php` (form + panel visual event; tombol lihat password & isi akun demo di login). Panel admin memakai shell baru `resources/css/admin.css` + `resources/js/admin.js` (sidebar navy, topbar sticky, drawer mobile via checkbox, stat card dashboard + 5 transaksi terbaru, tabel CRUD dengan modal `<dialog>`, toast kanan-bawah, form event dengan preview gambar). Semua nama field, ID modal, route, dan method controller Notion tidak berubah.
 - **DashboardController** — ditambah `$totalTickets` dan `$recentOrders` (5 order terbaru) untuk kartu stat dan tabel transaksi terbaru; `Admin\EventController@index` memakai eager loading `kategori` + `tikets`.

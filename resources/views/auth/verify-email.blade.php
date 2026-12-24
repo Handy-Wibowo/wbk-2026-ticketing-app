@@ -7,7 +7,7 @@
 
     <form method="POST" action="{{ route('verification.send') }}" class="bt-form">
         @csrf
-        <button type="submit" class="bt-btn bt-btn--accent bt-btn--block">
+        <button type="submit" class="btn bt-btn bt-btn--accent bt-btn--block">
             <span class="bt-btn__label">Kirim Ulang Email Verifikasi</span>
             <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
         </button>

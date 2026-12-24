@@ -23,7 +23,7 @@
             </div>
 
             <div class="bt-order-layout">
-                <div class="bt-panel" data-reveal>
+                <div class="card bt-panel" data-reveal>
                     <div class="bt-order-event__media">
                         <img src="{{ $order->event?->imageUrl() ?? asset('images/konser.jpeg') }}"
                             alt="{{ $order->event?->judul ?? 'Event' }}">
@@ -81,7 +81,7 @@
 
                     <div class="bt-summary__divider"></div>
 
-                    <a href="{{ route('orders.index') }}" class="bt-btn bt-btn--block">
+                    <a href="{{ route('orders.index') }}" class="btn bt-btn bt-btn--block">
                         <span class="bt-btn__label">Kembali ke Riwayat Pembelian</span>
                         <span class="bt-btn__disc" aria-hidden="true"><x-user.icon name="arrow" /></span>
                     </a>

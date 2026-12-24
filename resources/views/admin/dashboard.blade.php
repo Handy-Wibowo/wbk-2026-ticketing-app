@@ -7,11 +7,11 @@
                 <p class="adm-sub">Ringkasan data utama BengTix — event, kategori, tiket, dan transaksi.</p>
             </div>
             <div class="adm-head__actions">
-                <a href="{{ route('admin.events.create') }}" class="adm-btn adm-btn--accent">
+                <a href="{{ route('admin.events.create') }}" class="btn adm-btn adm-btn--accent">
                     <x-user.icon name="plus" />
                     <span>Tambah Event</span>
                 </a>
-                <a href="{{ route('admin.histories.index') }}" class="adm-btn adm-btn--ghost">
+                <a href="{{ route('admin.histories.index') }}" class="btn adm-btn adm-btn--ghost">
                     <x-user.icon name="history" />
                     <span>History</span>
                 </a>
@@ -19,7 +19,7 @@
         </div>
 
         <div class="adm-stats">
-            <article class="adm-stat adm-stat--dark">
+            <article class="card adm-stat adm-stat--dark">
                 <div class="adm-stat__top">
                     <span class="adm-stat__label">Total Event</span>
                     <span class="adm-stat__icon"><x-user.icon name="calendar" /></span>
@@ -30,7 +30,7 @@
                 </div>
             </article>
 
-            <article class="adm-stat adm-stat--accent">
+            <article class="card adm-stat adm-stat--accent">
                 <div class="adm-stat__top">
                     <span class="adm-stat__label">Kategori</span>
                     <span class="adm-stat__icon"><x-user.icon name="tag" /></span>
@@ -41,7 +41,7 @@
                 </div>
             </article>
 
-            <article class="adm-stat">
+            <article class="card adm-stat">
                 <div class="adm-stat__top">
                     <span class="adm-stat__label">Total Transaksi</span>
                     <span class="adm-stat__icon"><x-user.icon name="receipt" /></span>
@@ -53,20 +53,20 @@
             </article>
         </div>
 
-        <section class="adm-panel" aria-labelledby="recent-title">
+        <section class="card adm-panel" aria-labelledby="recent-title">
             <div class="adm-panel__head">
                 <div>
                     <h2 id="recent-title" class="adm-panel__title">Transaksi Terbaru</h2>
                     <p class="adm-panel__sub">5 order terakhir yang masuk</p>
                 </div>
-                <a href="{{ route('admin.histories.index') }}" class="adm-btn adm-btn--ghost adm-btn--sm">
+                <a href="{{ route('admin.histories.index') }}" class="btn adm-btn adm-btn--ghost adm-btn--sm">
                     <span>Lihat Semua</span>
                     <x-user.icon name="arrow" />
                 </a>
             </div>
 
             <div class="adm-table-wrap">
-                <table class="adm-table">
+                <table class="table adm-table">
                     <thead>
                         <tr>
                             <th>Order</th>
@@ -86,7 +86,7 @@
                                 <td class="adm-table__muted">{{ $order->created_at->locale('id')->translatedFormat('d M Y') }}</td>
                                 <td class="adm-table__price">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</td>
                                 <td>
-                                    <a href="{{ route('admin.histories.show', $order->id) }}" class="adm-btn adm-btn--ghost adm-btn--sm">
+                                    <a href="{{ route('admin.histories.show', $order->id) }}" class="btn adm-btn adm-btn--ghost adm-btn--sm">
                                         <x-user.icon name="eye" />
                                         <span>Detail</span>
                                     </a>

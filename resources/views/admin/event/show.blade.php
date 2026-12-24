@@ -7,11 +7,11 @@
                 <p class="adm-sub">Informasi event (read-only) beserta daftar tiket yang bisa dikelola.</p>
             </div>
             <div class="adm-head__actions">
-                <a href="{{ route('admin.events.edit', $event->id) }}" class="adm-btn adm-btn--accent">
+                <a href="{{ route('admin.events.edit', $event->id) }}" class="btn adm-btn adm-btn--accent">
                     <x-user.icon name="edit" />
                     <span>Edit Event</span>
                 </a>
-                <a href="{{ route('admin.events.index') }}" class="adm-btn adm-btn--ghost">
+                <a href="{{ route('admin.events.index') }}" class="btn adm-btn adm-btn--ghost">
                     <x-user.icon name="left" />
                     <span>Kembali</span>
                 </a>
@@ -52,15 +52,15 @@
                 <h2 class="adm-panel__title">List Ticket</h2>
                 <p class="adm-panel__sub">Tiket reguler dan premium untuk event ini.</p>
             </div>
-            <button onclick="add_ticket_modal.showModal()" class="adm-btn adm-btn--accent" type="button">
+            <button onclick="add_ticket_modal.showModal()" class="btn adm-btn adm-btn--accent" type="button">
                 <x-user.icon name="plus" />
                 <span>Tambah Ticket</span>
             </button>
         </div>
 
-        <section class="adm-panel" aria-label="Daftar tiket">
+        <section class="card adm-panel" aria-label="Daftar tiket">
             <div class="adm-table-wrap">
-                <table class="adm-table" style="min-width: 560px">
+                <table class="table adm-table" style="min-width: 560px">
                     <thead>
                         <tr>
                             <th class="adm-table__num">No</th>
@@ -81,14 +81,14 @@
                                 <td>{{ $ticket->stok }}</td>
                                 <td>
                                     <div class="adm-table__actions">
-                                        <button class="adm-btn adm-btn--ghost adm-btn--sm" type="button" onclick="openEditModal(this)"
+                                        <button class="btn adm-btn adm-btn--ghost adm-btn--sm" type="button" onclick="openEditModal(this)"
                                             data-id="{{ $ticket->id }}" data-tipe="{{ $ticket->tipe }}"
                                             data-harga="{{ $ticket->harga }}"
                                             data-stok="{{ $ticket->stok }}">
                                             <x-user.icon name="edit" />
                                             <span>Edit</span>
                                         </button>
-                                        <button class="adm-btn adm-btn--danger adm-btn--sm" type="button" onclick="openDeleteModal(this)"
+                                        <button class="btn adm-btn adm-btn--danger adm-btn--sm" type="button" onclick="openDeleteModal(this)"
                                             data-id="{{ $ticket->id }}">
                                             <x-user.icon name="trash" />
                                             <span>Hapus</span>
@@ -108,8 +108,8 @@
     </div>
 
     <!-- Add Ticket Modal -->
-    <dialog id="add_ticket_modal" class="bt-modal">
-        <form method="POST" action="{{ route('admin.tickets.store') }}" class="bt-modal__box">
+    <dialog id="add_ticket_modal" class="modal bt-modal">
+        <form method="POST" action="{{ route('admin.tickets.store') }}" class="modal-box bt-modal__box">
             @csrf
 
             <h3 class="bt-modal__title">Tambah Ticket</h3>
@@ -132,16 +132,16 @@
                 <label class="bt-label" for="add_stok">Stok</label>
                 <input id="add_stok" type="number" name="stok" placeholder="Contoh: 100" class="bt-input" required />
             </div>
-            <div class="bt-modal__actions">
-                <button class="bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="add_ticket_modal.close()">Batal</button>
-                <button class="bt-btn bt-btn--accent bt-btn--sm bt-btn--solo" type="submit">Tambah</button>
+            <div class="modal-action bt-modal__actions">
+                <button class="btn bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="add_ticket_modal.close()">Batal</button>
+                <button class="btn bt-btn bt-btn--accent bt-btn--sm bt-btn--solo" type="submit">Tambah</button>
             </div>
         </form>
     </dialog>
 
     <!-- Edit Ticket Modal -->
-    <dialog id="edit_ticket_modal" class="bt-modal">
-        <form method="POST" class="bt-modal__box">
+    <dialog id="edit_ticket_modal" class="modal bt-modal">
+        <form method="POST" class="modal-box bt-modal__box">
             @csrf
             @method('PUT')
 
@@ -165,16 +165,16 @@
                 <label class="bt-label" for="edit_stok">Stok</label>
                 <input type="number" name="stok" id="edit_stok" placeholder="Contoh: 100" class="bt-input" required />
             </div>
-            <div class="bt-modal__actions">
-                <button class="bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="edit_ticket_modal.close()">Batal</button>
-                <button class="bt-btn bt-btn--accent bt-btn--sm bt-btn--solo" type="submit">Simpan</button>
+            <div class="modal-action bt-modal__actions">
+                <button class="btn bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="edit_ticket_modal.close()">Batal</button>
+                <button class="btn bt-btn bt-btn--accent bt-btn--sm bt-btn--solo" type="submit">Simpan</button>
             </div>
         </form>
     </dialog>
 
     <!-- Delete Ticket Modal -->
-    <dialog id="delete_modal" class="bt-modal">
-        <form method="POST" class="bt-modal__box">
+    <dialog id="delete_modal" class="modal bt-modal">
+        <form method="POST" class="modal-box bt-modal__box">
             @csrf
             @method('DELETE')
 
@@ -182,9 +182,9 @@
 
             <h3 class="bt-modal__title">Hapus Ticket</h3>
             <p class="bt-modal__text">Apakah Anda yakin ingin menghapus ticket ini?</p>
-            <div class="bt-modal__actions">
-                <button class="bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="delete_modal.close()">Batal</button>
-                <button class="adm-btn adm-btn--danger" type="submit">Hapus</button>
+            <div class="modal-action bt-modal__actions">
+                <button class="btn bt-btn bt-btn--ghost bt-btn--sm bt-btn--solo" type="button" onclick="delete_modal.close()">Batal</button>
+                <button class="btn adm-btn adm-btn--danger" type="submit">Hapus</button>
             </div>
         </form>
     </dialog>

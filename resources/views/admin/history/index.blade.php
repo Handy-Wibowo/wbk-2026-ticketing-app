@@ -11,7 +11,7 @@
             </div>
         </div>
 
-        <section class="adm-panel" aria-label="Daftar transaksi">
+        <section class="card adm-panel" aria-label="Daftar transaksi">
             <div class="adm-panel__head">
                 <div>
                     <h2 class="adm-panel__title">Daftar Transaksi</h2>
@@ -20,7 +20,7 @@
             </div>
 
             <div class="adm-table-wrap">
-                <table class="adm-table">
+                <table class="table adm-table">
                     <thead>
                         <tr>
                             <th class="adm-table__num">No</th>
@@ -47,7 +47,7 @@
                                 <td class="adm-table__muted">{{ $history->created_at->format('d M Y') }}</td>
                                 <td class="adm-table__price">Rp {{ number_format($history->total_harga, 0, ',', '.') }}</td>
                                 <td>
-                                    <a href="{{ route('admin.histories.show', $history->id) }}" class="adm-btn adm-btn--ghost adm-btn--sm">
+                                    <a href="{{ route('admin.histories.show', $history->id) }}" class="btn adm-btn adm-btn--ghost adm-btn--sm">
                                         <x-user.icon name="eye" />
                                         <span>Detail</span>
                                     </a>
